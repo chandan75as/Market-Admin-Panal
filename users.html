@@ -71,19 +71,32 @@
       background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
       padding: 14px; box-shadow: var(--sh); margin-bottom: 11px;
     }
+    .person-card.otp-pending-card { border: 1.5px solid #F59E0B; background: #FFFDF7; }
     .p-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .p-name { font-size: 14.5px; font-weight: 800; color: var(--txt); }
-    .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
     .badge.ok { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .badge.otp { background: var(--goldl); color: var(--gold); border: 1px solid #FDE68A; }
     .badge.blk { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
     .p-meta { font-size: 12.5px; color: var(--mut); line-height: 1.5; margin-bottom: 10px; }
     .p-meta strong { color: var(--txt); }
+
+    .otp-admin-banner {
+      background: var(--goldl); border: 1px solid #FCD34D; border-radius: 11px;
+      padding: 10px 12px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .otp-code-big { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: var(--obs); }
+    .otp-target-ph { font-size: 11.5px; font-weight: 700; color: #92400E; }
+
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
     .btn-call { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .btn-wa { background: var(--em); color: var(--w); }
+    .btn-copy { background: var(--obs); color: var(--w); }
     .btn-approve { background: var(--em); color: var(--w); }
     .btn-block { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
     .empty-box {
@@ -127,7 +140,7 @@
         </div>
         <div>
           <div class="brand-title">BG Market Super Admin</div>
-          <div class="brand-sub" id="hdrSub">Customers & Delivery Riders</div>
+          <div class="brand-sub" id="hdrSub">Customers, OTP Verification & Riders</div>
         </div>
       </div>
       <div class="header-actions">
@@ -187,6 +200,14 @@
       }[m]));
     }
 
+    function copyOtp(code, btn) {
+      navigator.clipboard.writeText(code).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = old; }, 1500);
+      });
+    }
+
     function switchTab(tab) {
       activeTab = tab;
       renderPeople();
@@ -194,17 +215,18 @@
 
     function renderPeople() {
       const t = BGA.t.bind(BGA);
-      document.getElementById("hdrSub").textContent = t("Customers & Delivery Riders", "ग्राहक और डिलीवरी राइडर");
+      document.getElementById("hdrSub").textContent = t("Customers, OTP Verification & Riders", "ग्राहक, OTP सत्यापन और राइडर");
       document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
       document.getElementById("navDash").textContent = t("Dashboard", "डैशबोर्ड");
       document.getElementById("navStores").textContent = t("Stores", "दुकानें");
       document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
       document.getElementById("navUsers").textContent = t("Users & Riders", "यूजर और राइडर");
 
+      const pendingOtpCount = BGA.users.filter(u => u.pendingOtp && u.pendingPhone).length;
       const tabCust = document.getElementById("tabCust");
       const tabRiders = document.getElementById("tabRiders");
 
-      tabCust.textContent = `${t("Customers", "ग्राहक")} (${BGA.users.length})`;
+      tabCust.textContent = `${t("Customers", "ग्राहक")} (${BGA.users.length})${pendingOtpCount ? ` • ${pendingOtpCount} OTP` : ""}`;
       tabRiders.textContent = `${t("Delivery Riders", "डिलीवरी राइडर")} (${BGA.riders.length})`;
 
       tabCust.className = "tab-btn" + (activeTab === "customers" ? " active" : "");
@@ -217,20 +239,54 @@
           container.innerHTML = `<div class="empty-box">${t("No registered customers found.", "कोई रजिस्टर्ड ग्राहक नहीं मिला।")}</div>`;
           return;
         }
-        container.innerHTML = BGA.users.map(u => `
-          <div class="person-card">
-            <div class="p-top">
-              <span class="p-name">${esc(u.name || "Customer")}</span>
-              <span class="badge ${u.kycDone ? "ok" : "blk"}">${u.kycDone ? t("KYC Verified", "KYC पूरा") : t("KYC Pending", "KYC बाकी")}</span>
+
+        // Put customers waiting for OTP at the very top
+        const sortedUsers = [...BGA.users].sort((a, b) => {
+          const aPend = a.pendingOtp ? 1 : 0;
+          const bPend = b.pendingOtp ? 1 : 0;
+          return bPend - aPend;
+        });
+
+        container.innerHTML = sortedUsers.map(u => {
+          const hasOtp = Boolean(u.pendingOtp && u.pendingPhone);
+          const isVerified = Boolean(u.phoneVerified && u.phone);
+          const waMsg = `Baharagora Market Verification OTP: ${u.pendingOtp}. Enter this 4-digit code in your Profile page to verify your mobile number.`;
+          const waHref = hasOtp ? `https://wa.me/91${esc(u.pendingPhone)}?text=${encodeURIComponent(waMsg)}` : "";
+
+          return `
+            <div class="person-card ${hasOtp ? "otp-pending-card" : ""}">
+              <div class="p-top">
+                <span class="p-name">${esc(u.name || "Customer")}</span>
+                ${hasOtp
+                  ? `<span class="badge otp">${t("OTP Requested", "OTP पेंडिंग")}</span>`
+                  : isVerified
+                    ? `<span class="badge ok">${t("Verified Customer", "वेरिफाइड ग्राहक")}</span>`
+                    : `<span class="badge blk">${t("Unverified", "अवेरिफाइड")}</span>`
+                }
+              </div>
+
+              ${hasOtp ? `
+                <div class="otp-admin-banner">
+                  <div>
+                    <div class="otp-target-ph">${t("Send OTP to:", "इस नंबर पर OTP भेजें:")} +91 ${esc(u.pendingPhone)}</div>
+                    <div class="otp-code-big">${esc(u.pendingOtp)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="btn btn-copy" onclick="copyOtp('${esc(u.pendingOtp)}', this)">${t("Copy OTP", "कॉपी करें")}</button>
+                    <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">${t("Send on WhatsApp", "WhatsApp भेजें")}</a>
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="p-meta">
+                <strong>${t("Email:", "ईमेल:")}</strong> ${esc(u.email || "N/A")}<br/>
+                <strong>${t("Verified Phone:", "वेरिफाइड फ़ोन:")}</strong> ${isVerified ? `+91 ${esc(u.phone)}` : t("Not verified yet", "अभी वेरिफाई नहीं")}<br/>
+                <strong>${t("Address:", "पता:")}</strong> ${esc(u.address || "Baharagora")}
+              </div>
+              ${(u.phone || u.pendingPhone) ? `<div class="btn-row"><a class="btn btn-call" href="tel:${esc(u.phone || u.pendingPhone)}">${t("Call Customer", "ग्राहक को कॉल")}</a></div>` : ""}
             </div>
-            <div class="p-meta">
-              <strong>${t("Email:", "ईमेल:")}</strong> ${esc(u.email || "N/A")}<br/>
-              <strong>${t("Phone:", "फ़ोन:")}</strong> ${esc(u.phone || "N/A")}<br/>
-              <strong>${t("Address:", "पता:")}</strong> ${esc(u.address || "Baharagora")}
-            </div>
-            ${u.phone ? `<div class="btn-row"><a class="btn btn-call" href="tel:${esc(u.phone)}">${t("Call Customer", "ग्राहक को कॉल")}</a></div>` : ""}
-          </div>
-        `).join("");
+          `;
+        }).join("");
         return;
       }
 
