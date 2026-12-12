@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baharagora Market Super Admin - Dashboard</title>
+  <title>Baharagora Market Super Admin - Dashboard & Home Control</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -29,7 +29,7 @@
       --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--txt); padding-bottom: 80px; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 84px; }
     .app-shell { max-width: 680px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
     .top-header {
       position: sticky; top: 0; z-index: 40;
@@ -68,35 +68,95 @@
     .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--txt); }
     .kpi-card.highlight .kpi-val { color: var(--w); }
 
-    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .panel-card {
+      background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
+      padding: 16px; box-shadow: var(--sh); margin-bottom: 18px;
+    }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .sec-title { font-size: 15.5px; font-weight: 800; color: var(--txt); }
+    .sec-sub { font-size: 12px; color: var(--mut); margin-top: 2px; }
     .badge {
       background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0;
-      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
     }
 
-    .ord-card {
-      background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
-      padding: 14px; box-shadow: var(--sh); margin-bottom: 12px;
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
+    @media (min-width: 520px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+    .inp-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--txt); margin-bottom: 4px; }
+    .inp {
+      width: 100%; padding: 10px 11px; border: 1.5px solid var(--bd);
+      border-radius: 10px; font-size: 13px; color: var(--txt); background: var(--bg); outline: none;
     }
-    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
-    .status-tag {
-      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: var(--goldl); color: var(--gold);
+    .inp:focus { border-color: var(--eml); background: var(--w); }
+
+    .preview-16-9 {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden;
+      border: 1.5px dashed #CBD5E1; background: var(--obs2); position: relative;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
     }
-    .meta-line { font-size: 12.5px; color: var(--mut); margin-bottom: 4px; line-height: 1.45; }
-    .meta-line strong { color: var(--txt); }
-    .ctrl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bd); }
-    @media (min-width: 500px) { .ctrl-grid { grid-template-columns: 1fr 1fr; } }
-    .ctrl-label { font-size: 11px; font-weight: 700; color: var(--mut); margin-bottom: 4px; display: block; }
-    .ctrl-select {
-      width: 100%; padding: 9px 10px; border: 1.5px solid var(--bd);
-      border-radius: 9px; font-size: 12.5px; font-weight: 600; background: var(--bg); color: var(--txt);
+    .preview-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-placeholder { font-size: 12px; color: #94A3B8; font-weight: 600; text-align: center; padding: 12px; }
+
+    .btn-primary {
+      width: 100%; background: var(--em); color: var(--w); border: none;
+      border-radius: 11px; padding: 12px 14px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .empty-box {
-      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
-      padding: 24px 16px; text-align: center; color: var(--mut); font-size: 13px;
+    .btn-primary.dark { background: var(--obs); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .banner-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .bn-item {
+      border: 1px solid var(--bd); border-radius: 13px; overflow: hidden;
+      background: var(--bg); display: flex; flex-direction: column;
+    }
+    .bn-thumb { width: 100%; aspect-ratio: 16 / 9; background: var(--obs); position: relative; overflow: hidden; }
+    .bn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bn-overlay-info {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(11,17,30,0.1), rgba(11,17,30,0.82));
+      color: var(--w); padding: 12px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .bn-tag { font-size: 10px; font-weight: 800; color: #6EE7B7; text-transform: uppercase; letter-spacing: 0.5px; }
+    .bn-title { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .bn-sub { font-size: 11.5px; color: #E2E8F0; margin-top: 2px; }
+    .bn-foot {
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; background: var(--w);
+    }
+    .bn-link-txt { font-size: 11.5px; color: var(--mut); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-del {
+      background: var(--dngt); color: var(--dng); border: 1px solid #FECACA;
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* POPULAR STORES CHECKLIST */
+    .store-pick-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .store-pick-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1.5px solid var(--bd); border-radius: 12px;
+      background: var(--bg); cursor: pointer; transition: 0.15s;
+    }
+    .store-pick-row.selected { border-color: var(--eml); background: var(--emt); }
+    .sp-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sp-logo {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--obs2);
+      overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .sp-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sp-name { font-size: 13.5px; font-weight: 700; color: var(--txt); }
+    .sp-meta { font-size: 11.5px; color: var(--mut); margin-top: 1px; }
+    .sp-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ord-btn {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--bd);
+      background: var(--w); color: var(--txt); font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .sp-chk { width: 19px; height: 19px; accent-color: var(--em); cursor: pointer; }
+
+    .save-toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      background: var(--obs); color: var(--w); padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; z-index: 90; display: none;
     }
 
     .bottom-nav {
@@ -135,7 +195,7 @@
         </div>
         <div>
           <div class="brand-title">BG Market Super Admin</div>
-          <div class="brand-sub" id="hdrSub">Live Platform Overview</div>
+          <div class="brand-sub" id="hdrSub">Overview & Customer Home Control</div>
         </div>
       </div>
       <div class="header-actions">
@@ -148,6 +208,7 @@
     </header>
 
     <main class="content">
+      <!-- KPI SUMMARY -->
       <section class="kpi-grid">
         <div class="kpi-card highlight">
           <div class="kpi-lbl" id="kpiGmvLbl">Total GMV Sales</div>
@@ -175,12 +236,76 @@
         </div>
       </section>
 
-      <div class="sec-head">
-        <div class="sec-title" id="liveSecTitle">Live Active Orders Control</div>
-        <span class="badge" id="liveCountBadge">0 Active</span>
-      </div>
-      <div id="liveOrdersList"></div>
+      <!-- SECTION 1: 16:9 HOME BANNER CAROUSEL CONTROL -->
+      <section class="panel-card">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title" id="bnSecTitle">Home Page 16:9 Banners</div>
+            <div class="sec-sub" id="bnSecSub">Add 16:9 image banners with optional headline & link for Customer Home</div>
+          </div>
+          <span class="badge" id="bnCountBadge">0 Banners</span>
+        </div>
+
+        <div class="preview-16-9" id="bnPreviewBox">
+          <div class="preview-placeholder" id="bnPreviewPlaceholder">16:9 Banner Live Preview (Paste Image URL below)</div>
+        </div>
+
+        <form onsubmit="addBanner(event)">
+          <div class="form-grid">
+            <div>
+              <label class="inp-lbl" id="lblBnImg">Banner Image URL (16:9 Ratio) *</label>
+              <input type="url" id="bnImgUrl" class="inp" required oninput="updateBannerPreview()" placeholder="https://example.com/banner-16x9.jpg" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div>
+              <label class="inp-lbl" id="lblBnTag">Small Tag (Optional)</label>
+              <input type="text" id="bnTag" class="inp" placeholder="e.g. Baharagora Express" />
+            </div>
+            <div>
+              <label class="inp-lbl" id="lblBnTitle">Banner Title (Optional)</label>
+              <input type="text" id="bnTitle" class="inp" placeholder="e.g. Flat Rs. 20 Doorstep Delivery" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div>
+              <label class="inp-lbl" id="lblBnSub">Subtitle / Offer Text (Optional)</label>
+              <input type="text" id="bnSub" class="inp" placeholder="e.g. Order fresh groceries in 25 mins" />
+            </div>
+            <div>
+              <label class="inp-lbl" id="lblBnLink">Target Page / Store Link</label>
+              <input type="text" id="bnLink" class="inp" value="stores.html" placeholder="stores.html or store.html?id=..." />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary dark" id="addBnBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="addBnTxt">Add 16:9 Banner to Home Page</span>
+          </button>
+        </form>
+
+        <div class="banner-list" id="activeBannersList"></div>
+      </section>
+
+      <!-- SECTION 2: POPULAR STORES IN BAHARAGORA CONTROL -->
+      <section class="panel-card">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title" id="popSecTitle">Popular Stores in Baharagora</div>
+            <div class="sec-sub" id="popSecSub">Select & arrange which stores appear on Customer Home screen</div>
+          </div>
+          <span class="badge" id="popCountBadge">0 Selected</span>
+        </div>
+
+        <div class="store-pick-list" id="popularStoresPicker"></div>
+
+        <button type="button" class="btn-primary" id="savePopBtn" onclick="savePopularStores()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="savePopTxt">Save Popular Stores Selection</span>
+        </button>
+      </section>
     </main>
+
+    <div class="save-toast" id="saveToast">Saved to Customer Home</div>
 
     <nav class="bottom-nav">
       <a href="dashboard.html" class="nav-tab active">
@@ -214,15 +339,62 @@
 
   <script src="admin.js"></script>
   <script>
+    let homeConfig = {
+      banners: [],
+      popularStoreIds: []
+    };
+    let homeCfgLoaded = false;
+
+    try {
+      const cachedCfg = localStorage.getItem("bga_home_cfg");
+      if (cachedCfg) {
+        homeConfig = JSON.parse(cachedCfg);
+        homeCfgLoaded = true;
+      }
+    } catch (e) {}
+
     function esc(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
 
+    function showToast(msg) {
+      const el = document.getElementById("saveToast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tTimer);
+      window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
+    }
+
+    function updateBannerPreview() {
+      const url = document.getElementById("bnImgUrl").value.trim();
+      const box = document.getElementById("bnPreviewBox");
+      if (!url) {
+        box.innerHTML = `<div class="preview-placeholder">16:9 Banner Live Preview (Paste Image URL below)</div>`;
+        return;
+      }
+      box.innerHTML = `<img src="${esc(url)}" alt="16:9 Banner Preview" onerror="this.parentNode.innerHTML='<div class=preview-placeholder>Invalid Image URL</div>'" />`;
+    }
+
+    // Listen to Firestore settings/homeConfig in real time
+    db.collection("settings").doc("homeConfig").onSnapshot((doc) => {
+      if (doc.exists) {
+        const d = doc.data();
+        homeConfig.banners = Array.isArray(d.banners) ? d.banners : [];
+        homeConfig.popularStoreIds = Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [];
+      } else {
+        homeConfig.banners = [];
+        homeConfig.popularStoreIds = [];
+      }
+      homeCfgLoaded = true;
+      try { localStorage.setItem("bga_home_cfg", JSON.stringify(homeConfig)); } catch (e) {}
+      renderDashboard();
+    });
+
     function renderDashboard() {
       const t = BGA.t.bind(BGA);
-      document.getElementById("hdrSub").textContent = t("Live Platform Overview", "लाइव प्लेटफॉर्म ओवरव्यू");
+      document.getElementById("hdrSub").textContent = t("Overview & Customer Home Control", "ओवरव्यू और कस्टमर होम कंट्रोल");
       document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
       document.getElementById("kpiGmvLbl").textContent = t("Total GMV Sales", "कुल बिक्री (GMV)");
       document.getElementById("kpiDelRevLbl").textContent = t("Delivery Revenue (Rs. 20x)", "डिलीवरी आय (Rs. 20x)");
@@ -230,12 +402,18 @@
       document.getElementById("kpiStoresLbl").textContent = t("Registered Stores", "रजिस्टर्ड दुकानें");
       document.getElementById("kpiCustLbl").textContent = t("Total Customers", "कुल ग्राहक");
       document.getElementById("kpiRidersLbl").textContent = t("Online Riders", "ऑनलाइन राइडर्स");
-      document.getElementById("liveSecTitle").textContent = t("Live Active Orders Control", "लाइव सक्रिय ऑर्डर कंट्रोल");
+      document.getElementById("bnSecTitle").textContent = t("Home Page 16:9 Banners", "होम पेज 16:9 बैनर कंट्रोल");
+      document.getElementById("bnSecSub").textContent = t("Add 16:9 image banners with optional headline & link for Customer Home", "कस्टमर होम पेज के लिए 16:9 फोटो बैनर जोड़ें या हटाएं");
+      document.getElementById("addBnTxt").textContent = t("Add 16:9 Banner to Home Page", "होम पेज पर 16:9 बैनर जोड़ें");
+      document.getElementById("popSecTitle").textContent = t("Popular Stores in Baharagora", "Popular Stores in Baharagora कंट्रोल");
+      document.getElementById("popSecSub").textContent = t("Select & arrange which stores appear on Customer Home screen", "चुनें कि कस्टमर होम स्क्रीन पर कौन-सी दुकानें दिखेंगी");
+      document.getElementById("savePopTxt").textContent = t("Save Popular Stores Selection", "पॉपुलर स्टोर्स सेव करें");
       document.getElementById("navDash").textContent = t("Dashboard", "डैशबोर्ड");
       document.getElementById("navStores").textContent = t("Stores", "दुकानें");
       document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
       document.getElementById("navUsers").textContent = t("Users & Riders", "यूजर और राइडर");
 
+      // KPIs
       const validOrders = BGA.orders.filter(o => o.status !== "Cancelled by Store");
       const gmv = validOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
       const deliveredOrders = BGA.orders.filter(o => o.status === "Delivered");
@@ -249,107 +427,172 @@
       document.getElementById("kpiStoresVal").textContent = BGA.stores.length;
       document.getElementById("kpiCustVal").textContent = BGA.users.length;
       document.getElementById("kpiRidersVal").textContent = `${onlineRiders.length} / ${BGA.riders.length}`;
-      document.getElementById("liveCountBadge").textContent = `${liveOrders.length} ${t("Active", "सक्रिय")}`;
 
-      const approvedRiders = BGA.riders.filter(r => r.isApproved !== false);
-      const statuses = [
-        "Confirmed • Out in 25 mins",
-        "Packing Order",
-        "Out for Delivery",
-        "Delivered",
-        "Cancelled by Store"
-      ];
-
-      const listEl = document.getElementById("liveOrdersList");
-      if (!liveOrders.length) {
-        listEl.innerHTML = `<div class="empty-box">${t("No live active orders at the moment.", "अभी कोई सक्रिय ऑर्डर नहीं है।")}</div>`;
-        return;
-      }
-
-      listEl.innerHTML = liveOrders.map(o => {
-        const riderOptions = [
-          `<option value="">-- ${t("Unassigned / Select Rider", "राइडर चुनें")} --</option>`,
-          ...approvedRiders.map(r =>
-            `<option value="${esc(r.uid || r.id)}" ${o.riderId === (r.uid || r.id) ? "selected" : ""}>${esc(r.name)} (${esc(r.phone)}) ${r.isOnline ? "[Online]" : "[Offline]"}</option>`
-          )
-        ].join("");
-
-        const statusOptions = statuses.map(st =>
-          `<option value="${esc(st)}" ${o.status === st ? "selected" : ""}>${esc(st)}</option>`
-        ).join("");
-
-        return `
-          <div class="ord-card">
-            <div class="ord-top">
-              <span class="ord-id">${esc(o.id)} - Rs. ${Number(o.total || 0)}</span>
-              <span class="status-tag">${esc(o.status)}</span>
+      // Render Active Banners
+      const banners = homeConfig.banners || [];
+      document.getElementById("bnCountBadge").textContent = `${banners.length} ${t("Banners", "बैनर")}`;
+      const bnListEl = document.getElementById("activeBannersList");
+      if (!banners.length) {
+        bnListEl.innerHTML = `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:10px;">${t("No custom 16:9 banners added yet. Default promotional banners will show until you add one.", "अभी कोई कस्टम 16:9 बैनर नहीं जोड़ा गया है।")}</div>`;
+      } else {
+        bnListEl.innerHTML = banners.map((b, idx) => `
+          <div class="bn-item">
+            <div class="bn-thumb">
+              <img src="${esc(b.image)}" alt="Banner ${idx + 1}" />
+              ${(b.tag || b.title || b.sub) ? `
+                <div class="bn-overlay-info">
+                  ${b.tag ? `<div class="bn-tag">${esc(b.tag)}</div>` : ""}
+                  ${b.title ? `<div class="bn-title">${esc(b.title)}</div>` : ""}
+                  ${b.sub ? `<div class="bn-sub">${esc(b.sub)}</div>` : ""}
+                </div>
+              ` : ""}
             </div>
-            <div class="meta-line"><strong>${t("Store:", "दुकान:")}</strong> ${esc(o.pickupStoreName || o.storeId || "Store")}</div>
-            <div class="meta-line"><strong>${t("Customer:", "ग्राहक:")}</strong> ${esc(o.customer)} (${esc(o.phone)}) - ${esc(o.address)}</div>
-            <div class="meta-line"><strong>${t("Delivery:", "डिलीवरी:")}</strong> ${esc(o.deliveryMode || "Pending")} | ${esc(o.deliveryStatus || "Not Requested")} ${o.riderName ? `(${esc(o.riderName)})` : ""}</div>
-            <div class="ctrl-grid">
-              <div>
-                <label class="ctrl-label">${t("Assign Approved Rider", "राइडर असाइन करें")}</label>
-                <select class="ctrl-select" onchange="assignRider('${esc(o.id)}', this.value)">
-                  ${riderOptions}
-                </select>
-              </div>
-              <div>
-                <label class="ctrl-label">${t("Force Update Order Status", "ऑर्डर स्टेटस बदलें")}</label>
-                <select class="ctrl-select" onchange="forceStatus('${esc(o.id)}', this.value)">
-                  ${statusOptions}
-                </select>
-              </div>
+            <div class="bn-foot">
+              <span class="bn-link-txt">Link: ${esc(b.link || "stores.html")}</span>
+              <button type="button" class="bn-del" onclick="removeBanner(${idx})">${t("Delete Banner", "हटाएं")}</button>
             </div>
           </div>
-        `;
-      }).join("");
+        `).join("");
+      }
+
+      // Render Popular Stores Picker
+      const activeStores = BGA.stores.filter(s => !s.isSuspended);
+      const selectedIds = homeConfig.popularStoreIds || [];
+      document.getElementById("popCountBadge").textContent = `${selectedIds.length} ${t("Selected", "चुने गए")}`;
+
+      // Sort selected stores first in their saved order, followed by unselected stores
+      const orderedStores = [
+        ...selectedIds.map(id => activeStores.find(s => (s.uid || s.id) === id)).filter(Boolean),
+        ...activeStores.filter(s => !selectedIds.includes(s.uid || s.id))
+      ];
+
+      const pickerEl = document.getElementById("popularStoresPicker");
+      if (!orderedStores.length) {
+        pickerEl.innerHTML = `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:12px;">${t("No active stores found.", "कोई सक्रिय दुकान नहीं मिली।")}</div>`;
+      } else {
+        pickerEl.innerHTML = orderedStores.map((s) => {
+          const sid = s.uid || s.id;
+          const isChecked = selectedIds.includes(sid);
+          const rankIdx = selectedIds.indexOf(sid);
+          return `
+            <div class="store-pick-row ${isChecked ? "selected" : ""}" onclick="toggleStorePick('${esc(sid)}')">
+              <div class="sp-left">
+                <div class="sp-logo">
+                  ${s.logo ? `<img src="${esc(s.logo)}" alt="" />` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`}
+                </div>
+                <div style="min-width:0;">
+                  <div class="sp-name">${isChecked ? `#${rankIdx + 1} ` : ""}${esc(s.name)}</div>
+                  <div class="sp-meta">${esc(s.category || "General")} | ${esc(s.area || "Baharagora")}</div>
+                </div>
+              </div>
+              <div class="sp-right" onclick="event.stopPropagation()">
+                ${isChecked ? `
+                  <button type="button" class="ord-btn" title="Move Up" onclick="movePopularStore('${esc(sid)}', -1)">&#9650;</button>
+                  <button type="button" class="ord-btn" title="Move Down" onclick="movePopularStore('${esc(sid)}', 1)">&#9660;</button>
+                ` : ""}
+                <input type="checkbox" class="sp-chk" ${isChecked ? "checked" : ""} onchange="toggleStorePick('${esc(sid)}')" />
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     window.onBgaUpdate = renderDashboard;
 
-    async function assignRider(orderId, riderUid) {
+    async function addBanner(e) {
+      e.preventDefault();
+      const image = document.getElementById("bnImgUrl").value.trim();
+      const tag = document.getElementById("bnTag").value.trim();
+      const title = document.getElementById("bnTitle").value.trim();
+      const sub = document.getElementById("bnSub").value.trim();
+      const link = document.getElementById("bnLink").value.trim() || "stores.html";
+      if (!image) return;
+
+      const btn = document.getElementById("addBnBtn");
+      btn.disabled = true;
       try {
-        if (!riderUid) {
-          await db.collection("orders").doc(orderId).update({
-            riderId: firebase.firestore.FieldValue.delete(),
-            riderName: firebase.firestore.FieldValue.delete(),
-            riderPhone: firebase.firestore.FieldValue.delete(),
-            deliveryStatus: "Waiting for Delivery Boy"
-          });
-          return;
-        }
-        const rider = BGA.riders.find(r => (r.uid || r.id) === riderUid);
-        if (!rider) return;
-        await db.collection("orders").doc(orderId).update({
-          deliveryRequested: true,
-          deliveryMode: "Delivery Partner",
-          riderId: riderUid,
-          riderName: rider.name || "Rider",
-          riderPhone: rider.phone || "",
-          deliveryStatus: "Accepted by Rider",
-          acceptedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      } catch (e) {
-        alert(e.message || "Failed to assign rider.");
+        const nextBanners = [...(homeConfig.banners || []), {
+          id: "BN-" + Date.now(),
+          image,
+          tag,
+          title,
+          sub,
+          link
+        }];
+        await db.collection("settings").doc("homeConfig").set({
+          banners: nextBanners,
+          popularStoreIds: homeConfig.popularStoreIds || [],
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+
+        document.getElementById("bnImgUrl").value = "";
+        document.getElementById("bnTag").value = "";
+        document.getElementById("bnTitle").value = "";
+        document.getElementById("bnSub").value = "";
+        updateBannerPreview();
+        showToast("16:9 Banner Added Live!");
+      } catch (err) {
+        alert(err.message || "Failed to add banner.");
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    async function forceStatus(orderId, newStatus) {
+    async function removeBanner(index) {
+      if (!confirm("Remove this banner from Customer Home?")) return;
       try {
-        const payload = { status: newStatus };
-        if (newStatus === "Out for Delivery") {
-          payload.deliveryStatus = "Picked Up from Store";
-        } else if (newStatus === "Delivered") {
-          payload.deliveryStatus = "Delivered";
-          payload.deliveredAt = firebase.firestore.FieldValue.serverTimestamp();
-          payload.finalizedAt = firebase.firestore.FieldValue.serverTimestamp();
-        } else if (newStatus === "Cancelled by Store") {
-          payload.finalizedAt = firebase.firestore.FieldValue.serverTimestamp();
-        }
-        await db.collection("orders").doc(orderId).update(payload);
-      } catch (e) {
-        alert(e.message || "Failed to update order status.");
+        const nextBanners = (homeConfig.banners || []).filter((_, i) => i !== index);
+        await db.collection("settings").doc("homeConfig").set({
+          banners: nextBanners,
+          popularStoreIds: homeConfig.popularStoreIds || [],
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        showToast("Banner Removed");
+      } catch (err) {
+        alert(err.message || "Failed to delete banner.");
+      }
+    }
+
+    function toggleStorePick(storeId) {
+      const list = [...(homeConfig.popularStoreIds || [])];
+      const idx = list.indexOf(storeId);
+      if (idx > -1) {
+        list.splice(idx, 1);
+      } else {
+        list.push(storeId);
+      }
+      homeConfig.popularStoreIds = list;
+      renderDashboard();
+    }
+
+    function movePopularStore(storeId, dir) {
+      const list = [...(homeConfig.popularStoreIds || [])];
+      const idx = list.indexOf(storeId);
+      if (idx === -1) return;
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const temp = list[idx];
+      list[idx] = list[target];
+      list[target] = temp;
+      homeConfig.popularStoreIds = list;
+      renderDashboard();
+    }
+
+    async function savePopularStores() {
+      const btn = document.getElementById("savePopBtn");
+      btn.disabled = true;
+      try {
+        await db.collection("settings").doc("homeConfig").set({
+          banners: homeConfig.banners || [],
+          popularStoreIds: homeConfig.popularStoreIds || [],
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        showToast("Popular Stores Updated on Home Page!");
+      } catch (err) {
+        alert(err.message || "Failed to save popular stores.");
+      } finally {
+        btn.disabled = false;
       }
     }
 
