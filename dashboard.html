@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baharagora Market Super Admin - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <style>
+    :root {
+      --obs: #0B111E;
+      --obs2: #131C2E;
+      --emd: #064E3B;
+      --em: #047857;
+      --eml: #10B981;
+      --emt: #ECFDF5;
+      --gold: #D97706;
+      --goldl: #FEF3C7;
+      --dng: #DC2626;
+      --dngt: #FEF2F2;
+      --bg: #F8FAFC;
+      --w: #FFFFFF;
+      --txt: #0F172A;
+      --mut: #64748B;
+      --bd: #E2E8F0;
+      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 80px; }
+    .app-shell { max-width: 680px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+    .top-header {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(180deg, var(--obs), var(--obs2));
+      color: var(--w); padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .logo-box {
+      width: 50px; height: 50px; border-radius: 13px;
+      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-size: 16px; font-weight: 800; }
+    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.1); color: var(--w);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
+      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
+    .content { padding: 14px 16px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (min-width: 540px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-card {
+      background: var(--w); border: 1px solid var(--bd); border-radius: 14px;
+      padding: 13px; box-shadow: var(--sh);
+    }
+    .kpi-card.highlight { background: linear-gradient(135deg, var(--obs), var(--emd)); color: var(--w); border: none; }
+    .kpi-lbl { font-size: 11.5px; color: var(--mut); font-weight: 600; }
+    .kpi-card.highlight .kpi-lbl { color: #A7F3D0; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--txt); }
+    .kpi-card.highlight .kpi-val { color: var(--w); }
+
+    .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sec-title { font-size: 15.5px; font-weight: 800; color: var(--txt); }
+    .badge {
+      background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0;
+      font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+
+    .ord-card {
+      background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
+      padding: 14px; box-shadow: var(--sh); margin-bottom: 12px;
+    }
+    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
+    .status-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--goldl); color: var(--gold);
+    }
+    .meta-line { font-size: 12.5px; color: var(--mut); margin-bottom: 4px; line-height: 1.45; }
+    .meta-line strong { color: var(--txt); }
+    .ctrl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bd); }
+    @media (min-width: 500px) { .ctrl-grid { grid-template-columns: 1fr 1fr; } }
+    .ctrl-label { font-size: 11px; font-weight: 700; color: var(--mut); margin-bottom: 4px; display: block; }
+    .ctrl-select {
+      width: 100%; padding: 9px 10px; border: 1.5px solid var(--bd);
+      border-radius: 9px; font-size: 12.5px; font-weight: 600; background: var(--bg); color: var(--txt);
+    }
+    .empty-box {
+      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
+      padding: 24px 16px; text-align: center; color: var(--mut); font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      max-width: 680px; width: 100%; background: var(--w);
+      border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px; gap: 6px; z-index: 45;
+    }
+    .nav-tab {
+      text-decoration: none; color: var(--mut); border-radius: 10px;
+      padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
+      gap: 3px; font-size: 11px; font-weight: 700;
+    }
+    .nav-tab.active { background: var(--emt); color: var(--emd); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-inner { position: relative; max-width: 340px; width: 100%; background: var(--w); border-radius: 18px; padding: 12px; }
+    .modal-inner img { width: 100%; border-radius: 12px; display: block; }
+    .modal-close {
+      position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
+      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="logo-box" onclick="BGA.openLogoModal()" title="View Logo">
+          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+        </div>
+        <div>
+          <div class="brand-title">BG Market Super Admin</div>
+          <div class="brand-sub" id="hdrSub">Live Platform Overview</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="hdr-btn" onclick="BGA.toggleLang()">HI / EN</button>
+        <button class="hdr-btn danger" onclick="BGA.logout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span id="logoutTxt">Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-lbl" id="kpiGmvLbl">Total GMV Sales</div>
+          <div class="kpi-val" id="kpiGmvVal">Rs. 0</div>
+        </div>
+        <div class="kpi-card highlight">
+          <div class="kpi-lbl" id="kpiDelRevLbl">Delivery Revenue (Rs. 20x)</div>
+          <div class="kpi-val" id="kpiDelRevVal">Rs. 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl" id="kpiLiveLbl">Live Active Orders</div>
+          <div class="kpi-val" id="kpiLiveVal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl" id="kpiStoresLbl">Registered Stores</div>
+          <div class="kpi-val" id="kpiStoresVal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl" id="kpiCustLbl">Total Customers</div>
+          <div class="kpi-val" id="kpiCustVal">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl" id="kpiRidersLbl">Online Riders</div>
+          <div class="kpi-val" id="kpiRidersVal">0 / 0</div>
+        </div>
+      </section>
+
+      <div class="sec-head">
+        <div class="sec-title" id="liveSecTitle">Live Active Orders Control</div>
+        <span class="badge" id="liveCountBadge">0 Active</span>
+      </div>
+      <div id="liveOrdersList"></div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="dashboard.html" class="nav-tab active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span id="navDash">Dashboard</span>
+      </a>
+      <a href="stores.html" class="nav-tab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span id="navStores">Stores</span>
+      </a>
+      <a href="orders.html" class="nav-tab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span id="navOrders">Orders</span>
+      </a>
+      <a href="users.html" class="nav-tab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span id="navUsers">Users & Riders</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- LOGO MODAL -->
+  <div class="modal-overlay" id="logoModal" onclick="BGA.closeLogoModal()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="BGA.closeLogoModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+  <script>
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderDashboard() {
+      const t = BGA.t.bind(BGA);
+      document.getElementById("hdrSub").textContent = t("Live Platform Overview", "लाइव प्लेटफॉर्म ओवरव्यू");
+      document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
+      document.getElementById("kpiGmvLbl").textContent = t("Total GMV Sales", "कुल बिक्री (GMV)");
+      document.getElementById("kpiDelRevLbl").textContent = t("Delivery Revenue (Rs. 20x)", "डिलीवरी आय (Rs. 20x)");
+      document.getElementById("kpiLiveLbl").textContent = t("Live Active Orders", "लाइव सक्रिय ऑर्डर");
+      document.getElementById("kpiStoresLbl").textContent = t("Registered Stores", "रजिस्टर्ड दुकानें");
+      document.getElementById("kpiCustLbl").textContent = t("Total Customers", "कुल ग्राहक");
+      document.getElementById("kpiRidersLbl").textContent = t("Online Riders", "ऑनलाइन राइडर्स");
+      document.getElementById("liveSecTitle").textContent = t("Live Active Orders Control", "लाइव सक्रिय ऑर्डर कंट्रोल");
+      document.getElementById("navDash").textContent = t("Dashboard", "डैशबोर्ड");
+      document.getElementById("navStores").textContent = t("Stores", "दुकानें");
+      document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
+      document.getElementById("navUsers").textContent = t("Users & Riders", "यूजर और राइडर");
+
+      const validOrders = BGA.orders.filter(o => o.status !== "Cancelled by Store");
+      const gmv = validOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const deliveredOrders = BGA.orders.filter(o => o.status === "Delivered");
+      const delRev = deliveredOrders.length * 20;
+      const liveOrders = BGA.orders.filter(o => o.status !== "Delivered" && o.status !== "Cancelled by Store");
+      const onlineRiders = BGA.riders.filter(r => r.isOnline === true);
+
+      document.getElementById("kpiGmvVal").textContent = "Rs. " + gmv.toLocaleString("en-IN");
+      document.getElementById("kpiDelRevVal").textContent = "Rs. " + delRev.toLocaleString("en-IN");
+      document.getElementById("kpiLiveVal").textContent = liveOrders.length;
+      document.getElementById("kpiStoresVal").textContent = BGA.stores.length;
+      document.getElementById("kpiCustVal").textContent = BGA.users.length;
+      document.getElementById("kpiRidersVal").textContent = `${onlineRiders.length} / ${BGA.riders.length}`;
+      document.getElementById("liveCountBadge").textContent = `${liveOrders.length} ${t("Active", "सक्रिय")}`;
+
+      const approvedRiders = BGA.riders.filter(r => r.isApproved !== false);
+      const statuses = [
+        "Confirmed • Out in 25 mins",
+        "Packing Order",
+        "Out for Delivery",
+        "Delivered",
+        "Cancelled by Store"
+      ];
+
+      const listEl = document.getElementById("liveOrdersList");
+      if (!liveOrders.length) {
+        listEl.innerHTML = `<div class="empty-box">${t("No live active orders at the moment.", "अभी कोई सक्रिय ऑर्डर नहीं है।")}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = liveOrders.map(o => {
+        const riderOptions = [
+          `<option value="">-- ${t("Unassigned / Select Rider", "राइडर चुनें")} --</option>`,
+          ...approvedRiders.map(r =>
+            `<option value="${esc(r.uid || r.id)}" ${o.riderId === (r.uid || r.id) ? "selected" : ""}>${esc(r.name)} (${esc(r.phone)}) ${r.isOnline ? "[Online]" : "[Offline]"}</option>`
+          )
+        ].join("");
+
+        const statusOptions = statuses.map(st =>
+          `<option value="${esc(st)}" ${o.status === st ? "selected" : ""}>${esc(st)}</option>`
+        ).join("");
+
+        return `
+          <div class="ord-card">
+            <div class="ord-top">
+              <span class="ord-id">${esc(o.id)} - Rs. ${Number(o.total || 0)}</span>
+              <span class="status-tag">${esc(o.status)}</span>
+            </div>
+            <div class="meta-line"><strong>${t("Store:", "दुकान:")}</strong> ${esc(o.pickupStoreName || o.storeId || "Store")}</div>
+            <div class="meta-line"><strong>${t("Customer:", "ग्राहक:")}</strong> ${esc(o.customer)} (${esc(o.phone)}) - ${esc(o.address)}</div>
+            <div class="meta-line"><strong>${t("Delivery:", "डिलीवरी:")}</strong> ${esc(o.deliveryMode || "Pending")} | ${esc(o.deliveryStatus || "Not Requested")} ${o.riderName ? `(${esc(o.riderName)})` : ""}</div>
+            <div class="ctrl-grid">
+              <div>
+                <label class="ctrl-label">${t("Assign Approved Rider", "राइडर असाइन करें")}</label>
+                <select class="ctrl-select" onchange="assignRider('${esc(o.id)}', this.value)">
+                  ${riderOptions}
+                </select>
+              </div>
+              <div>
+                <label class="ctrl-label">${t("Force Update Order Status", "ऑर्डर स्टेटस बदलें")}</label>
+                <select class="ctrl-select" onchange="forceStatus('${esc(o.id)}', this.value)">
+                  ${statusOptions}
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.onBgaUpdate = renderDashboard;
+
+    async function assignRider(orderId, riderUid) {
+      try {
+        if (!riderUid) {
+          await db.collection("orders").doc(orderId).update({
+            riderId: firebase.firestore.FieldValue.delete(),
+            riderName: firebase.firestore.FieldValue.delete(),
+            riderPhone: firebase.firestore.FieldValue.delete(),
+            deliveryStatus: "Waiting for Delivery Boy"
+          });
+          return;
+        }
+        const rider = BGA.riders.find(r => (r.uid || r.id) === riderUid);
+        if (!rider) return;
+        await db.collection("orders").doc(orderId).update({
+          deliveryRequested: true,
+          deliveryMode: "Delivery Partner",
+          riderId: riderUid,
+          riderName: rider.name || "Rider",
+          riderPhone: rider.phone || "",
+          deliveryStatus: "Accepted by Rider",
+          acceptedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (e) {
+        alert(e.message || "Failed to assign rider.");
+      }
+    }
+
+    async function forceStatus(orderId, newStatus) {
+      try {
+        const payload = { status: newStatus };
+        if (newStatus === "Out for Delivery") {
+          payload.deliveryStatus = "Picked Up from Store";
+        } else if (newStatus === "Delivered") {
+          payload.deliveryStatus = "Delivered";
+          payload.deliveredAt = firebase.firestore.FieldValue.serverTimestamp();
+          payload.finalizedAt = firebase.firestore.FieldValue.serverTimestamp();
+        } else if (newStatus === "Cancelled by Store") {
+          payload.finalizedAt = firebase.firestore.FieldValue.serverTimestamp();
+        }
+        await db.collection("orders").doc(orderId).update(payload);
+      } catch (e) {
+        alert(e.message || "Failed to update order status.");
+      }
+    }
+
+    BGA.init({ isLoginPage: false });
+  </script>
+</body>
+</html>
