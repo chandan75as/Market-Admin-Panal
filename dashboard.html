@@ -83,11 +83,12 @@
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
     @media (min-width: 520px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
     .inp-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--txt); margin-bottom: 4px; }
-    .inp {
+    .inp, .txtarea {
       width: 100%; padding: 10px 11px; border: 1.5px solid var(--bd);
       border-radius: 10px; font-size: 13px; color: var(--txt); background: var(--bg); outline: none;
     }
-    .inp:focus { border-color: var(--eml); background: var(--w); }
+    .txtarea { min-height: 68px; resize: vertical; }
+    .inp:focus, .txtarea:focus { border-color: var(--eml); background: var(--w); }
 
     .preview-16-9 {
       width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden;
@@ -104,12 +105,18 @@
     }
     .btn-primary.dark { background: var(--obs); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-preset {
+      background: var(--goldl); color: var(--gold); border: 1px solid #FDE68A;
+      border-radius: 9px; padding: 7px 11px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 5px;
+    }
 
-    .banner-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .bn-item {
+    .banner-list, .popup-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .bn-item, .pop-item {
       border: 1px solid var(--bd); border-radius: 13px; overflow: hidden;
       background: var(--bg); display: flex; flex-direction: column;
     }
+    .pop-item.inactive { opacity: 0.65; }
     .bn-thumb { width: 100%; aspect-ratio: 16 / 9; background: var(--obs); position: relative; overflow: hidden; }
     .bn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .bn-overlay-info {
@@ -122,13 +129,21 @@
     .bn-sub { font-size: 11.5px; color: #E2E8F0; margin-top: 2px; }
     .bn-foot {
       padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; background: var(--w);
+      gap: 8px; background: var(--w); flex-wrap: wrap;
     }
-    .bn-link-txt { font-size: 11.5px; color: var(--mut); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bn-link-txt { font-size: 11.5px; color: var(--mut); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
     .bn-del {
       background: var(--dngt); color: var(--dng); border: 1px solid #FECACA;
       border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
+    .pop-toggle {
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .pop-toggle.on { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .pop-toggle.off { background: #F1F5F9; color: var(--mut); border: 1px solid var(--bd); }
+    .pop-card-body { padding: 12px; background: var(--w); border-bottom: 1px solid var(--bd); }
+    .pop-card-title { font-size: 14px; font-weight: 800; color: var(--txt); margin-bottom: 4px; }
+    .pop-card-desc { font-size: 12px; color: var(--mut); line-height: 1.45; }
 
     /* POPULAR STORES CHECKLIST */
     .store-pick-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
@@ -236,44 +251,109 @@
         </div>
       </section>
 
-      <!-- SECTION 1: 16:9 HOME BANNER CAROUSEL CONTROL -->
+      <!-- SECTION 1: FREE FIRE STYLE DAILY POPUP ANNOUNCEMENTS -->
       <section class="panel-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title" id="bnSecTitle">Home Page 16:9 Banners</div>
-            <div class="sec-sub" id="bnSecSub">Add 16:9 image banners with optional headline & link for Customer Home</div>
+            <div class="sec-title" id="popAnnTitle">Home Popup Announcements (Multi-Popup)</div>
+            <div class="sec-sub" id="popAnnSub">Shows sequentially on Customer Home open with "Don't show for today" option</div>
+          </div>
+          <span class="badge" id="popAnnBadge">0 Popups</span>
+        </div>
+
+        <button type="button" class="btn-preset" onclick="fillDefaultRecruitPopup()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Auto-Fill Store &amp; Delivery Recruitment Popup</span>
+        </button>
+
+        <form onsubmit="addPopupAnnouncement(event)">
+          <div class="form-grid two">
+            <div>
+              <label class="inp-lbl">Popup Badge / Tag (Optional)</label>
+              <input type="text" id="popTag" class="inp" placeholder="e.g. PARTNER REGISTRATION" />
+            </div>
+            <div>
+              <label class="inp-lbl">Popup Headline *</label>
+              <input type="text" id="popTitle" class="inp" required placeholder="e.g. Register Your Store or Join Delivery" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="inp-lbl">Popup Message / Website Info *</label>
+              <textarea id="popBody" class="txtarea" required placeholder="To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com"></textarea>
+            </div>
+            <div>
+              <label class="inp-lbl">16:9 Popup Banner Image URL (Optional)</label>
+              <input type="url" id="popImg" class="inp" placeholder="https://example.com/offer-popup.jpg" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div>
+              <label class="inp-lbl">Button 1 Label (Optional)</label>
+              <input type="text" id="popBtn1Text" class="inp" placeholder="e.g. Register Your Store" />
+            </div>
+            <div>
+              <label class="inp-lbl">Button 1 URL (Optional)</label>
+              <input type="text" id="popBtn1Url" class="inp" placeholder="https://baharagora-online-stores.onrender.com" />
+            </div>
+          </div>
+          <div class="form-grid two">
+            <div>
+              <label class="inp-lbl">Button 2 Label (Optional)</label>
+              <input type="text" id="popBtn2Text" class="inp" placeholder="e.g. Join Delivery Job" />
+            </div>
+            <div>
+              <label class="inp-lbl">Button 2 URL (Optional)</label>
+              <input type="text" id="popBtn2Url" class="inp" placeholder="https://baharagora-delivery-patner.onrender.com" />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary dark" id="addPopBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Publish Popup to Customer Home</span>
+          </button>
+        </form>
+
+        <div class="popup-list" id="activePopupsList"></div>
+      </section>
+
+      <!-- SECTION 2: 16:9 HOME BANNER CAROUSEL CONTROL -->
+      <section class="panel-card">
+        <div class="sec-head">
+          <div>
+            <div class="sec-title" id="bnSecTitle">Home Page 16:9 Banners (4s Slide)</div>
+            <div class="sec-sub" id="bnSecSub">Add 16:9 image banners with optional headline &amp; link for Customer Home</div>
           </div>
           <span class="badge" id="bnCountBadge">0 Banners</span>
         </div>
 
         <div class="preview-16-9" id="bnPreviewBox">
-          <div class="preview-placeholder" id="bnPreviewPlaceholder">16:9 Banner Live Preview (Paste Image URL below)</div>
+          <div class="preview-placeholder">16:9 Banner Live Preview (Paste Image URL below)</div>
         </div>
 
         <form onsubmit="addBanner(event)">
           <div class="form-grid">
             <div>
-              <label class="inp-lbl" id="lblBnImg">Banner Image URL (16:9 Ratio) *</label>
+              <label class="inp-lbl">Banner Image URL (16:9 Ratio) *</label>
               <input type="url" id="bnImgUrl" class="inp" required oninput="updateBannerPreview()" placeholder="https://example.com/banner-16x9.jpg" />
             </div>
           </div>
           <div class="form-grid two">
             <div>
-              <label class="inp-lbl" id="lblBnTag">Small Tag (Optional)</label>
+              <label class="inp-lbl">Small Tag (Optional)</label>
               <input type="text" id="bnTag" class="inp" placeholder="e.g. Baharagora Express" />
             </div>
             <div>
-              <label class="inp-lbl" id="lblBnTitle">Banner Title (Optional)</label>
+              <label class="inp-lbl">Banner Title (Optional)</label>
               <input type="text" id="bnTitle" class="inp" placeholder="e.g. Flat Rs. 20 Doorstep Delivery" />
             </div>
           </div>
           <div class="form-grid two">
             <div>
-              <label class="inp-lbl" id="lblBnSub">Subtitle / Offer Text (Optional)</label>
+              <label class="inp-lbl">Subtitle / Offer Text (Optional)</label>
               <input type="text" id="bnSub" class="inp" placeholder="e.g. Order fresh groceries in 25 mins" />
             </div>
             <div>
-              <label class="inp-lbl" id="lblBnLink">Target Page / Store Link</label>
+              <label class="inp-lbl">Target Page / Store Link</label>
               <input type="text" id="bnLink" class="inp" value="stores.html" placeholder="stores.html or store.html?id=..." />
             </div>
           </div>
@@ -286,12 +366,12 @@
         <div class="banner-list" id="activeBannersList"></div>
       </section>
 
-      <!-- SECTION 2: POPULAR STORES IN BAHARAGORA CONTROL -->
+      <!-- SECTION 3: POPULAR STORES IN BAHARAGORA CONTROL -->
       <section class="panel-card">
         <div class="sec-head">
           <div>
             <div class="sec-title" id="popSecTitle">Popular Stores in Baharagora</div>
-            <div class="sec-sub" id="popSecSub">Select & arrange which stores appear on Customer Home screen</div>
+            <div class="sec-sub" id="popSecSub">Select &amp; arrange which stores appear on Customer Home screen</div>
           </div>
           <span class="badge" id="popCountBadge">0 Selected</span>
         </div>
@@ -322,7 +402,7 @@
       </a>
       <a href="users.html" class="nav-tab">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span id="navUsers">Users & Riders</span>
+        <span id="navUsers">Users &amp; Riders</span>
       </a>
     </nav>
   </div>
@@ -339,18 +419,28 @@
 
   <script src="admin.js"></script>
   <script>
+    const DEFAULT_RECRUIT_POPUP = {
+      id: "DEFAULT_RECRUIT_2026",
+      active: true,
+      image: "",
+      tag: "BAHARAGORA MARKET PARTNER PORTAL",
+      title: "Register Your Store or Join Delivery Team",
+      body: "To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",
+      btn1Text: "Register Store (baharagora-online-stores.onrender.com)",
+      btn1Url: "https://baharagora-online-stores.onrender.com",
+      btn2Text: "Delivery Job (baharagora-delivery-patner.onrender.com)",
+      btn2Url: "https://baharagora-delivery-patner.onrender.com"
+    };
+
     let homeConfig = {
       banners: [],
-      popularStoreIds: []
+      popularStoreIds: [],
+      popups: [DEFAULT_RECRUIT_POPUP]
     };
-    let homeCfgLoaded = false;
 
     try {
       const cachedCfg = localStorage.getItem("bga_home_cfg");
-      if (cachedCfg) {
-        homeConfig = JSON.parse(cachedCfg);
-        homeCfgLoaded = true;
-      }
+      if (cachedCfg) homeConfig = JSON.parse(cachedCfg);
     } catch (e) {}
 
     function esc(str) {
@@ -367,6 +457,16 @@
       window._tTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
+    function fillDefaultRecruitPopup() {
+      document.getElementById("popTag").value = DEFAULT_RECRUIT_POPUP.tag;
+      document.getElementById("popTitle").value = DEFAULT_RECRUIT_POPUP.title;
+      document.getElementById("popBody").value = DEFAULT_RECRUIT_POPUP.body;
+      document.getElementById("popBtn1Text").value = DEFAULT_RECRUIT_POPUP.btn1Text;
+      document.getElementById("popBtn1Url").value = DEFAULT_RECRUIT_POPUP.btn1Url;
+      document.getElementById("popBtn2Text").value = DEFAULT_RECRUIT_POPUP.btn2Text;
+      document.getElementById("popBtn2Url").value = DEFAULT_RECRUIT_POPUP.btn2Url;
+    }
+
     function updateBannerPreview() {
       const url = document.getElementById("bnImgUrl").value.trim();
       const box = document.getElementById("bnPreviewBox");
@@ -377,20 +477,32 @@
       box.innerHTML = `<img src="${esc(url)}" alt="16:9 Banner Preview" onerror="this.parentNode.innerHTML='<div class=preview-placeholder>Invalid Image URL</div>'" />`;
     }
 
-    // Listen to Firestore settings/homeConfig in real time
     db.collection("settings").doc("homeConfig").onSnapshot((doc) => {
       if (doc.exists) {
         const d = doc.data();
         homeConfig.banners = Array.isArray(d.banners) ? d.banners : [];
         homeConfig.popularStoreIds = Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [];
+        homeConfig.popups = Array.isArray(d.popups) ? d.popups : [DEFAULT_RECRUIT_POPUP];
       } else {
-        homeConfig.banners = [];
-        homeConfig.popularStoreIds = [];
+        homeConfig = {
+          banners: [],
+          popularStoreIds: [],
+          popups: [DEFAULT_RECRUIT_POPUP]
+        };
       }
-      homeCfgLoaded = true;
       try { localStorage.setItem("bga_home_cfg", JSON.stringify(homeConfig)); } catch (e) {}
       renderDashboard();
     });
+
+    async function persistHomeConfig(toastMsg) {
+      await db.collection("settings").doc("homeConfig").set({
+        banners: homeConfig.banners || [],
+        popularStoreIds: homeConfig.popularStoreIds || [],
+        popups: homeConfig.popups || [],
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+      if (toastMsg) showToast(toastMsg);
+    }
 
     function renderDashboard() {
       const t = BGA.t.bind(BGA);
@@ -402,12 +514,6 @@
       document.getElementById("kpiStoresLbl").textContent = t("Registered Stores", "रजिस्टर्ड दुकानें");
       document.getElementById("kpiCustLbl").textContent = t("Total Customers", "कुल ग्राहक");
       document.getElementById("kpiRidersLbl").textContent = t("Online Riders", "ऑनलाइन राइडर्स");
-      document.getElementById("bnSecTitle").textContent = t("Home Page 16:9 Banners", "होम पेज 16:9 बैनर कंट्रोल");
-      document.getElementById("bnSecSub").textContent = t("Add 16:9 image banners with optional headline & link for Customer Home", "कस्टमर होम पेज के लिए 16:9 फोटो बैनर जोड़ें या हटाएं");
-      document.getElementById("addBnTxt").textContent = t("Add 16:9 Banner to Home Page", "होम पेज पर 16:9 बैनर जोड़ें");
-      document.getElementById("popSecTitle").textContent = t("Popular Stores in Baharagora", "Popular Stores in Baharagora कंट्रोल");
-      document.getElementById("popSecSub").textContent = t("Select & arrange which stores appear on Customer Home screen", "चुनें कि कस्टमर होम स्क्रीन पर कौन-सी दुकानें दिखेंगी");
-      document.getElementById("savePopTxt").textContent = t("Save Popular Stores Selection", "पॉपुलर स्टोर्स सेव करें");
       document.getElementById("navDash").textContent = t("Dashboard", "डैशबोर्ड");
       document.getElementById("navStores").textContent = t("Stores", "दुकानें");
       document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
@@ -428,12 +534,43 @@
       document.getElementById("kpiCustVal").textContent = BGA.users.length;
       document.getElementById("kpiRidersVal").textContent = `${onlineRiders.length} / ${BGA.riders.length}`;
 
+      // Render Popups List
+      const popups = Array.isArray(homeConfig.popups) ? homeConfig.popups : [];
+      document.getElementById("popAnnBadge").textContent = `${popups.length} ${t("Popups", "पॉपअप")}`;
+      const popListEl = document.getElementById("activePopupsList");
+      if (!popups.length) {
+        popListEl.innerHTML = `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:10px;">${t("No popups configured. Customers will see no popup until you publish one.", "अभी कोई पॉपअप सक्रिय नहीं है।")}</div>`;
+      } else {
+        popListEl.innerHTML = popups.map((p, idx) => {
+          const isOn = p.active !== false;
+          return `
+            <div class="pop-item ${isOn ? "" : "inactive"}">
+              ${p.image ? `<div class="bn-thumb"><img src="${esc(p.image)}" alt="" /></div>` : ""}
+              <div class="pop-card-body">
+                <div class="pop-card-title">#${idx + 1} ${esc(p.title || "Popup")}</div>
+                <div class="pop-card-desc">${esc(p.body || "")}</div>
+              </div>
+              <div class="bn-foot">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <button type="button" class="pop-toggle ${isOn ? "on" : "off"}" onclick="togglePopupActive(${idx})">
+                    ${isOn ? t("Showing Live (ON)", "चालू है (ON)") : t("Hidden (OFF)", "बंद है (OFF)")}
+                  </button>
+                  ${idx > 0 ? `<button type="button" class="ord-btn" onclick="movePopup(${idx}, -1)">&#9650;</button>` : ""}
+                  ${idx < popups.length - 1 ? `<button type="button" class="ord-btn" onclick="movePopup(${idx}, 1)">&#9660;</button>` : ""}
+                </div>
+                <button type="button" class="bn-del" onclick="removePopup(${idx})">${t("Delete", "हटाएं")}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
       // Render Active Banners
       const banners = homeConfig.banners || [];
       document.getElementById("bnCountBadge").textContent = `${banners.length} ${t("Banners", "बैनर")}`;
       const bnListEl = document.getElementById("activeBannersList");
       if (!banners.length) {
-        bnListEl.innerHTML = `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:10px;">${t("No custom 16:9 banners added yet. Default promotional banners will show until you add one.", "अभी कोई कस्टम 16:9 बैनर नहीं जोड़ा गया है।")}</div>`;
+        bnListEl.innerHTML = `<div style="font-size:12.5px;color:var(--mut);text-align:center;padding:10px;">${t("No custom 16:9 banners added yet.", "अभी कोई कस्टम 16:9 बैनर नहीं जोड़ा गया है।")}</div>`;
       } else {
         bnListEl.innerHTML = banners.map((b, idx) => `
           <div class="bn-item">
@@ -460,7 +597,6 @@
       const selectedIds = homeConfig.popularStoreIds || [];
       document.getElementById("popCountBadge").textContent = `${selectedIds.length} ${t("Selected", "चुने गए")}`;
 
-      // Sort selected stores first in their saved order, followed by unselected stores
       const orderedStores = [
         ...selectedIds.map(id => activeStores.find(s => (s.uid || s.id) === id)).filter(Boolean),
         ...activeStores.filter(s => !selectedIds.includes(s.uid || s.id))
@@ -500,38 +636,89 @@
 
     window.onBgaUpdate = renderDashboard;
 
+    async function addPopupAnnouncement(e) {
+      e.preventDefault();
+      const btn = document.getElementById("addPopBtn");
+      btn.disabled = true;
+      try {
+        const newPop = {
+          id: "POP-" + Date.now(),
+          active: true,
+          tag: document.getElementById("popTag").value.trim(),
+          title: document.getElementById("popTitle").value.trim(),
+          body: document.getElementById("popBody").value.trim(),
+          image: document.getElementById("popImg").value.trim(),
+          btn1Text: document.getElementById("popBtn1Text").value.trim(),
+          btn1Url: document.getElementById("popBtn1Url").value.trim(),
+          btn2Text: document.getElementById("popBtn2Text").value.trim(),
+          btn2Url: document.getElementById("popBtn2Url").value.trim()
+        };
+        homeConfig.popups = [newPop, ...(homeConfig.popups || [])];
+        await persistHomeConfig("New Popup Published Live!");
+        e.target.reset();
+      } catch (err) {
+        alert(err.message || "Failed to publish popup.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function togglePopupActive(idx) {
+      if (!homeConfig.popups[idx]) return;
+      homeConfig.popups[idx].active = homeConfig.popups[idx].active === false;
+      try {
+        await persistHomeConfig("Popup Visibility Updated");
+      } catch (err) {
+        alert(err.message || "Failed to update popup.");
+      }
+    }
+
+    async function movePopup(idx, dir) {
+      const list = [...(homeConfig.popups || [])];
+      const target = idx + dir;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[idx];
+      list[idx] = list[target];
+      list[target] = tmp;
+      homeConfig.popups = list;
+      try {
+        await persistHomeConfig("Popup Order Updated");
+      } catch (err) {
+        alert(err.message || "Failed to reorder popups.");
+      }
+    }
+
+    async function removePopup(idx) {
+      if (!confirm("Delete this popup announcement?")) return;
+      homeConfig.popups = (homeConfig.popups || []).filter((_, i) => i !== idx);
+      try {
+        await persistHomeConfig("Popup Deleted");
+      } catch (err) {
+        alert(err.message || "Failed to delete popup.");
+      }
+    }
+
     async function addBanner(e) {
       e.preventDefault();
       const image = document.getElementById("bnImgUrl").value.trim();
-      const tag = document.getElementById("bnTag").value.trim();
-      const title = document.getElementById("bnTitle").value.trim();
-      const sub = document.getElementById("bnSub").value.trim();
-      const link = document.getElementById("bnLink").value.trim() || "stores.html";
       if (!image) return;
-
       const btn = document.getElementById("addBnBtn");
       btn.disabled = true;
       try {
-        const nextBanners = [...(homeConfig.banners || []), {
+        homeConfig.banners = [...(homeConfig.banners || []), {
           id: "BN-" + Date.now(),
           image,
-          tag,
-          title,
-          sub,
-          link
+          tag: document.getElementById("bnTag").value.trim(),
+          title: document.getElementById("bnTitle").value.trim(),
+          sub: document.getElementById("bnSub").value.trim(),
+          link: document.getElementById("bnLink").value.trim() || "stores.html"
         }];
-        await db.collection("settings").doc("homeConfig").set({
-          banners: nextBanners,
-          popularStoreIds: homeConfig.popularStoreIds || [],
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-
+        await persistHomeConfig("16:9 Banner Added Live!");
         document.getElementById("bnImgUrl").value = "";
         document.getElementById("bnTag").value = "";
         document.getElementById("bnTitle").value = "";
         document.getElementById("bnSub").value = "";
         updateBannerPreview();
-        showToast("16:9 Banner Added Live!");
       } catch (err) {
         alert(err.message || "Failed to add banner.");
       } finally {
@@ -541,14 +728,9 @@
 
     async function removeBanner(index) {
       if (!confirm("Remove this banner from Customer Home?")) return;
+      homeConfig.banners = (homeConfig.banners || []).filter((_, i) => i !== index);
       try {
-        const nextBanners = (homeConfig.banners || []).filter((_, i) => i !== index);
-        await db.collection("settings").doc("homeConfig").set({
-          banners: nextBanners,
-          popularStoreIds: homeConfig.popularStoreIds || [],
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        showToast("Banner Removed");
+        await persistHomeConfig("Banner Removed");
       } catch (err) {
         alert(err.message || "Failed to delete banner.");
       }
@@ -557,11 +739,8 @@
     function toggleStorePick(storeId) {
       const list = [...(homeConfig.popularStoreIds || [])];
       const idx = list.indexOf(storeId);
-      if (idx > -1) {
-        list.splice(idx, 1);
-      } else {
-        list.push(storeId);
-      }
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(storeId);
       homeConfig.popularStoreIds = list;
       renderDashboard();
     }
@@ -583,12 +762,7 @@
       const btn = document.getElementById("savePopBtn");
       btn.disabled = true;
       try {
-        await db.collection("settings").doc("homeConfig").set({
-          banners: homeConfig.banners || [],
-          popularStoreIds: homeConfig.popularStoreIds || [],
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-        showToast("Popular Stores Updated on Home Page!");
+        await persistHomeConfig("Popular Stores Updated on Home Page!");
       } catch (err) {
         alert(err.message || "Failed to save popular stores.");
       } finally {
