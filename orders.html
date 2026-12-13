@@ -71,9 +71,14 @@
       background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
       padding: 14px; box-shadow: var(--sh); margin-bottom: 12px;
     }
-    .ord-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); }
-    .st-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .ord-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ord-id { font-size: 13.5px; font-weight: 800; color: var(--obs); display: block; }
+    .ord-time-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 700; color: var(--em); background: var(--emt);
+      padding: 2px 8px; border-radius: 6px; margin-top: 4px;
+    }
+    .st-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
     .st-pill.live { background: var(--goldl); color: var(--gold); }
     .st-pill.done { background: var(--emt); color: var(--emd); }
     .st-pill.canc { background: var(--dngt); color: var(--dng); }
@@ -100,6 +105,17 @@
       background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
       padding: 24px 16px; text-align: center; color: var(--mut); font-size: 13px;
     }
+
+    /* Liquid Morphing Blob / Gooey Dots Loader */
+    .loader-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 42px 16px; gap: 8px; }
+    .gooey-container { position: relative; width: 140px; height: 64px; display: flex; align-items: center; justify-content: center; filter: url('#gooey-effect'); }
+    .gooey-dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #34d399, #06b6d4); will-change: transform; }
+    .gooey-dot-center { width: 26px; height: 26px; background: linear-gradient(135deg, #10b981, #0284c7); animation: gooeyCenterPulse 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+    .gooey-dot-left { animation: gooeyMoveLeft 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .gooey-dot-right { animation: gooeyMoveRight 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    @keyframes gooeyCenterPulse { 0%, 100% { transform: scale(1.15); } 50% { transform: scale(0.85); } }
+    @keyframes gooeyMoveLeft { 0%, 100% { transform: translateX(0px) scale(0.9); } 50% { transform: translateX(-34px) scale(1); } }
+    @keyframes gooeyMoveRight { 0%, 100% { transform: translateX(0px) scale(0.9); } 50% { transform: translateX(34px) scale(1); } }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -129,6 +145,21 @@
   </style>
 </head>
 <body>
+  <!-- Liquid Morphing Blob / Gooey Dots Filter -->
+  <svg style="display:none;" aria-hidden="true">
+    <defs>
+      <filter id="gooey-effect">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="
+          1 0 0 0 0  
+          0 1 0 0 0  
+          0 0 1 0 0  
+          0 0 0 19 -9" result="gooey" />
+        <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
   <div class="app-shell">
     <header class="top-header">
       <div class="brand-left">
@@ -155,7 +186,15 @@
         <button class="tab-btn" id="tabDelivered" onclick="setFilter('delivered')">Delivered (0)</button>
         <button class="tab-btn" id="tabCancelled" onclick="setFilter('cancelled')">Cancelled (0)</button>
       </div>
-      <div id="ordersContainer"></div>
+      <div id="ordersContainer">
+        <div class="loader-wrap">
+          <div class="gooey-container" role="status" aria-label="Loading">
+            <div class="gooey-dot gooey-dot-left"></div>
+            <div class="gooey-dot gooey-dot-center"></div>
+            <div class="gooey-dot gooey-dot-right"></div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <nav class="bottom-nav">
@@ -196,6 +235,15 @@
       return String(str || "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
+    }
+
+    function formatAdminOrderTiming(o) {
+      const ms = o.ts || (o.createdAt && o.createdAt.seconds ? o.createdAt.seconds * 1000 : 0);
+      if (!ms) return o.date || "Time N/A";
+      const d = new Date(ms);
+      const datePart = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const timePart = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      return `${datePart} • ${timePart}`;
     }
 
     function setFilter(f) {
@@ -240,6 +288,7 @@
       container.innerHTML = targetList.map(o => {
         const pillClass = o.status === "Delivered" ? "done" : o.status === "Cancelled by Store" ? "canc" : "live";
         const itemsStr = Array.isArray(o.items) ? o.items.join(", ") : "";
+        const timingStr = formatAdminOrderTiming(o);
         const riderOptions = [
           `<option value="">-- ${t("Reassign Delivery Rider", "राइडर बदलें / असाइन करें")} --</option>`,
           ...approvedRiders.map(r =>
@@ -250,7 +299,13 @@
         return `
           <div class="ord-card">
             <div class="ord-top">
-              <span class="ord-id">${esc(o.id)} | Rs. ${Number(o.total || 0)}</span>
+              <div>
+                <span class="ord-id">${esc(o.id)} | Rs. ${Number(o.total || 0)}</span>
+                <div class="ord-time-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span>${esc(timingStr)}</span>
+                </div>
+              </div>
               <span class="st-pill ${pillClass}">${esc(o.status)}</span>
             </div>
             <div class="meta-line"><strong>${t("Store:", "दुकान:")}</strong> ${esc(o.pickupStoreName || o.storeId || "Store")}</div>
