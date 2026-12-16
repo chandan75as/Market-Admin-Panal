@@ -2,59 +2,73 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baharagora Market Super Admin - Home & Popup Editor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1E7CE0" />
+  <title>BG Market Admin - Home &amp; Popup Editor</title>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --obs: #0B111E; --obs2: #131C2E; --sky1: #1E7CE0; --sky2: #4AA6F8; --skyl: #EBF5FF;
-      --grn: #3DB868; --grnd: #2E9E55; --grnl: #EAF9EF; --dng: #DC2626; --dngt: #FEF2F2;
+      --sky1: #1E7CE0; --sky2: #4AA6F8; --skyl: #EBF5FF; --skym: #93C5FD;
+      --grn: #3DB868; --grnd: #2E9E55; --grnl: #EAF9EF;
+      --gold: #F59E0B; --goldl: #FEF3C7;
+      --dng: #DC2626; --dngt: #FEF2F2;
       --bg: #F4F7FB; --w: #FFFFFF; --txt: #1E293B; --mut: #64748B; --bd: #E2E8F0;
-      --sh: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --sh: 0 4px 14px rgba(30, 124, 224, 0.08);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--txt); padding-bottom: 84px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 88px; }
     .app-shell { max-width: 680px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
 
+    /* Sky-Blue Curved Header Matching Customer App */
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w); padding: 12px 16px;
+      background: linear-gradient(135deg, var(--sky1), var(--sky2));
+      color: var(--w); padding: 13px 16px 18px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(30, 124, 224, 0.22);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand-left { display: flex; align-items: center; gap: 11px; }
     .logo-box {
-      width: 46px; height: 46px; border-radius: 13px;
-      border: 1.5px solid rgba(74, 166, 248, 0.6);
-      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--w);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 15.5px; font-weight: 800; }
-    .brand-sub { font-size: 11px; color: #94A3B8; margin-top: 1px; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.9); font-weight: 600; margin-top: 1px; }
+    .hdr-right { display: flex; align-items: center; gap: 6px; }
+    .sync-pill {
+      font-size: 10px; font-weight: 800; background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4); color: var(--w);
+      padding: 4px 9px; border-radius: 999px;
+    }
     .hdr-btn {
-      background: rgba(220,38,38,0.18); border: 1px solid rgba(220,38,38,0.4); color: #FCA5A5;
-      border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--w); border: none; color: var(--dng);
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    .content { padding: 14px 14px 24px; }
+    .content { padding: 14px 13px 24px; }
 
-    /* Single Clean Editor Card */
     .sec-card {
-      background: var(--w); border: 1px solid var(--bd); border-radius: 18px;
+      background: var(--w); border: 1px solid var(--bd); border-radius: 20px;
       padding: 15px; margin-bottom: 16px; box-shadow: var(--sh);
     }
     .sec-hd {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--bd);
     }
     .sec-title { font-size: 15px; font-weight: 800; color: var(--txt); }
-    .sec-hint { font-size: 11.5px; color: var(--mut); margin-bottom: 10px; line-height: 1.4; }
+    .badge-sky {
+      font-size: 11px; font-weight: 800; color: var(--sky1);
+      background: var(--skyl); padding: 3px 10px; border-radius: 999px;
+    }
+    .sec-hint { font-size: 12px; color: var(--mut); margin-bottom: 12px; line-height: 1.4; }
 
-    .inp-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .inp-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .finp {
       width: 100%; padding: 10px 12px; border: 1.5px solid var(--bd);
       border-radius: 11px; font-size: 13px; background: var(--bg); color: var(--txt); outline: none;
@@ -64,32 +78,44 @@
       background: var(--sky1); color: var(--w); border: none; border-radius: 11px;
       padding: 0 15px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
-    .bnr-list { display: flex; flex-direction: column; gap: 8px; }
+
+    /* Banner List with Edit & Delete */
+    .bnr-list { display: flex; flex-direction: column; gap: 9px; }
     .bnr-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--bg); border: 1px solid var(--bd); border-radius: 12px; padding: 8px;
+      background: var(--bg); border: 1px solid var(--bd); border-radius: 14px; padding: 9px;
     }
-    .bnr-thumb { width: 76px; height: 43px; border-radius: 8px; object-fit: cover; background: #E2E8F0; flex-shrink: 0; }
-    .bnr-url { font-size: 11.5px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .bnr-thumb {
+      width: 84px; height: 48px; border-radius: 9px; object-fit: cover;
+      background: #E2E8F0; flex-shrink: 0; border: 1px solid var(--bd);
+    }
+    .bnr-info { flex: 1; min-width: 0; }
+    .bnr-tt { font-size: 12.5px; font-weight: 800; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bnr-url { font-size: 11px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+    .bnr-acts { display: flex; gap: 5px; flex-shrink: 0; }
+    .edit-x {
+      background: var(--skyl); color: var(--sky1); border: 1px solid #BFDBFE;
+      border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
     .del-x {
       background: var(--dngt); color: var(--dng); border: 1px solid #FECACA;
-      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+      border-radius: 8px; padding: 6px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
 
-    /* EXACT SAME CUSTOMER POPUP VISUAL EDITOR */
+    /* WYSIWYG Customer Popup Visual Editor */
     .lang-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: var(--skyl); border: 1px solid #BFDBFE; border-radius: 12px;
+      background: var(--skyl); border: 1px solid #BFDBFE; border-radius: 13px;
       padding: 8px 11px; margin-bottom: 14px;
     }
-    .lang-tabs { display: flex; gap: 6px; }
+    .lang-tabs { display: flex; gap: 5px; }
     .ltab {
       border: none; background: transparent; color: var(--sky1);
-      padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+      padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer;
     }
     .ltab.active { background: var(--sky1); color: var(--w); }
     .tog-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--txt); cursor: pointer; }
-    .tog-lbl input { width: 16px; height: 16px; accent-color: var(--grn); }
+    .tog-lbl input { width: 17px; height: 17px; accent-color: var(--grn); }
 
     .live-popup-frame {
       width: 100%; max-width: 390px; margin: 0 auto;
@@ -105,8 +131,8 @@
     .lp-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .lp-banner-badge {
       position: relative; z-index: 2;
-      background: rgba(15, 23, 42, 0.72); color: var(--w);
-      border: 1px dashed rgba(255, 255, 255, 0.7);
+      background: rgba(15, 23, 42, 0.75); color: var(--w);
+      border: 1.5px dashed rgba(255, 255, 255, 0.75);
       padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
     }
     .lp-img-inp-box {
@@ -114,12 +140,11 @@
     }
     .lp-img-inp-box.open { display: flex; gap: 6px; }
 
-    .lp-body { padding: 14px 16px 14px; }
+    .lp-body { padding: 14px 16px; }
     .lp-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 
-    /* Click-to-edit visual highlights */
     .editable-slot {
-      border: 1.5px dashed transparent; border-radius: 7px; transition: .15s; cursor: text;
+      border: 1.5px dashed #CBD5E1; border-radius: 8px; transition: .15s; cursor: text;
     }
     .editable-slot:hover, .editable-slot:focus {
       border-color: var(--sky1); background: #F8FAFC; outline: none;
@@ -138,11 +163,11 @@
 
     .lp-title {
       font-size: 17px; font-weight: 800; color: var(--txt); line-height: 1.3;
-      margin-bottom: 7px; padding: 4px 6px; min-height: 30px;
+      margin-bottom: 8px; padding: 5px 8px; min-height: 32px;
     }
     .lp-desc {
       font-size: 13px; color: var(--mut); line-height: 1.55;
-      margin-bottom: 13px; padding: 5px 6px; min-height: 54px;
+      margin-bottom: 13px; padding: 6px 8px; min-height: 56px;
     }
 
     .lp-btns-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
@@ -153,12 +178,12 @@
     }
     .lp-cta-preview.sec { background: var(--sky1); }
     .lp-btn-edit {
-      width: 34px; height: 38px; border-radius: 10px; border: 1px solid var(--bd);
-      background: var(--bg); color: var(--txt); cursor: pointer; font-size: 12px; font-weight: 800;
+      width: 36px; height: 38px; border-radius: 10px; border: 1px solid #BFDBFE;
+      background: var(--skyl); color: var(--sky1); cursor: pointer; font-size: 13px; font-weight: 800;
     }
     .lp-btn-del {
-      width: 34px; height: 38px; border-radius: 10px; border: 1px solid #FECACA;
-      background: var(--dngt); color: var(--dng); cursor: pointer; font-size: 12px; font-weight: 800;
+      width: 36px; height: 38px; border-radius: 10px; border: 1px solid #FECACA;
+      background: var(--dngt); color: var(--dng); cursor: pointer; font-size: 13px; font-weight: 800;
     }
     .add-link-btn {
       width: 100%; border: 1.5px dashed var(--sky2); background: var(--skyl); color: var(--sky1);
@@ -171,42 +196,60 @@
     }
 
     .save-master-btn {
-      width: 100%; margin-top: 14px; background: var(--grn); color: var(--w);
-      border: none; border-radius: 13px; padding: 14px; font-size: 14.5px; font-weight: 800;
-      cursor: pointer; box-shadow: 0 6px 18px rgba(61, 184, 104, 0.28);
+      width: 100%; margin-top: 15px; background: var(--grn); color: var(--w);
+      border: none; border-radius: 14px; padding: 14px; font-size: 14.5px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 6px 18px rgba(61, 184, 104, 0.3);
     }
     .save-master-btn:active { background: var(--grnd); }
+    .save-master-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    /* Mini Inline Modal for Editing Button Text & URL */
-    .btn-ed-ov {
-      position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 200;
-      display: none; align-items: center; justify-content: center; padding: 18px;
+    /* Modal for Editing Banners & Popup Buttons */
+    .ed-ov {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(3px); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .btn-ed-ov.open { display: flex; }
-    .btn-ed-box {
-      width: 100%; max-width: 360px; background: var(--w); border-radius: 18px;
-      padding: 18px; box-shadow: 0 18px 40px rgba(0,0,0,.3);
+    .ed-ov.open { display: flex; }
+    .ed-box {
+      width: 100%; max-width: 390px; background: var(--w); border-radius: 20px;
+      padding: 18px; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32); border: 2px solid var(--sky2);
     }
+    .ed-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--mut); margin-bottom: 4px; }
+    .ed-grp { margin-bottom: 10px; }
+    .bnr-mod-prev {
+      width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: var(--bg);
+      border: 1px solid var(--bd); margin-bottom: 10px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 12px;
+    }
+    .bnr-mod-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* Bottom Navigation Matching Customer App */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       max-width: 680px; width: 100%; background: var(--w);
-      border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--bd); box-shadow: 0 -4px 20px rgba(30, 124, 224, 0.08);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px; gap: 6px; z-index: 45;
     }
     .nav-tab {
-      text-decoration: none; color: var(--mut); border-radius: 10px;
+      text-decoration: none; color: var(--mut); border-radius: 12px;
       padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
       gap: 3px; font-size: 11px; font-weight: 700;
     }
     .nav-tab.active { background: var(--skyl); color: var(--sky1); }
+
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0F172A; color: var(--w); padding: 10px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: .25s; z-index: 300; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <header class="top-header">
       <div class="brand-left">
-        <div class="logo-box" onclick="BGA.openLogoModal()">
+        <div class="logo-box" onclick="if(window.BGA&&BGA.openLogoModal)BGA.openLogoModal()">
           <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market" />
         </div>
         <div>
@@ -214,30 +257,33 @@
           <div class="brand-sub">Home Banner &amp; Live Popup Editor</div>
         </div>
       </div>
-      <button class="hdr-btn" onclick="BGA.logout()">Logout</button>
+      <div class="hdr-right">
+        <span class="sync-pill" id="syncBadge">Syncing...</span>
+        <button class="hdr-btn" onclick="if(window.BGA&&BGA.logout)BGA.logout()">Logout</button>
+      </div>
     </header>
 
     <main class="content">
-      <!-- PART 1: SIMPLE HOME BANNER IMAGE URL BOX -->
+      <!-- 1. HOME SCREEN BANNER ADD & EDIT SYSTEM -->
       <section class="sec-card">
         <div class="sec-hd">
-          <h2 class="sec-title">1. Home Screen Banner Image URL</h2>
-          <span style="font-size:11px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 9px;border-radius:999px;" id="bnrCountBadge">0 Banners</span>
+          <h2 class="sec-title">1. Home Screen Banners (Add &amp; Edit)</h2>
+          <span class="badge-sky" id="bnrCountBadge">0 Banners</span>
         </div>
-        <p class="sec-hint">16:9 ratio banner ka direct Image URL paste karein aur Add dabayein (Customer ke home page par sabse upar dikhega).</p>
+        <p class="sec-hint">Naya 16:9 banner add karein ya kisi bhi banner par <strong>Edit</strong> dabakar photo, heading aur link badlein:</p>
         <div class="inp-row">
-          <input type="url" id="newBannerUrl" class="finp" placeholder="https://iili.io/... (Banner Image URL)" />
+          <input type="url" id="newBannerUrl" class="finp" placeholder="https://iili.io/... (New Banner Image URL)" />
           <button type="button" class="add-btn" onclick="addHomeBanner()">+ Add</button>
         </div>
         <div class="bnr-list" id="bannerListWrap"></div>
       </section>
 
-      <!-- PART 2: EXACT SAME CUSTOMER POPUP VISUAL EDITOR -->
+      <!-- 2. CLICK-TO-EDIT CUSTOMER POPUP MESSAGE -->
       <section class="sec-card">
         <div class="sec-hd">
-          <h2 class="sec-title">2. Customer Popup Message (Click Inside to Edit)</h2>
+          <h2 class="sec-title">2. Customer Popup Message (Click to Edit)</h2>
         </div>
-        <p class="sec-hint">Neeche bilkul customer jaisa popup box hai. Jis hisse ko badalna ho (Banner Photo, Tag, Heading, Message ya Button), seedha us par click karke likhein:</p>
+        <p class="sec-hint">Neeche bilkul customer jaisa popup dikh raha hai. Jis text ya button ko badalna ho, seedha us par click karke likhein:</p>
 
         <div class="lang-bar">
           <div class="lang-tabs">
@@ -250,7 +296,6 @@
           </label>
         </div>
 
-        <!-- LIVE WYSIWYG CUSTOMER POPUP BOX -->
         <div class="live-popup-frame">
           <div class="lp-banner" id="lpBannerPreview" onclick="togglePopupImgBar()">
             <span class="lp-banner-badge">+ Click to Add / Change Popup Banner URL</span>
@@ -262,7 +307,7 @@
 
           <div class="lp-body">
             <div class="lp-tools">
-              <span class="lp-tag editable-slot" id="edTag" contenteditable="true" spellcheck="false" title="Click to edit badge">BAHARAGORA MARKET</span>
+              <span class="lp-tag editable-slot" id="edTag" contenteditable="true" spellcheck="false">BAHARAGORA MARKET</span>
               <div class="lp-audio">
                 <button type="button" class="lp-tbtn" id="adminSpeakBtn" onclick="testAdminPopupSpeech()">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
@@ -272,8 +317,8 @@
               </div>
             </div>
 
-            <div class="lp-title editable-slot" id="edTitle" contenteditable="true" spellcheck="false" title="Click to edit title"></div>
-            <div class="lp-desc editable-slot" id="edBody" contenteditable="true" spellcheck="false" title="Click to edit message"></div>
+            <div class="lp-title editable-slot" id="edTitle" contenteditable="true" spellcheck="false"></div>
+            <div class="lp-desc editable-slot" id="edBody" contenteditable="true" spellcheck="false"></div>
 
             <div class="lp-btns-list" id="edBtnsList"></div>
             <button type="button" class="add-link-btn" onclick="openBtnEditor(-1)">+ Add Action Button / Link</button>
@@ -309,34 +354,83 @@
     </nav>
   </div>
 
-  <!-- Button & Link Editor Modal -->
-  <div class="btn-ed-ov" id="btnEditorModal" onclick="this.classList.remove('open')">
-    <div class="btn-ed-box" onclick="event.stopPropagation()">
+  <div class="toast" id="toast"></div>
+
+  <!-- Banner Edit Modal -->
+  <div class="ed-ov" id="bannerEditModal" onclick="this.classList.remove('open')">
+    <div class="ed-box" onclick="event.stopPropagation()">
+      <h3 style="font-size:15.5px;font-weight:800;margin-bottom:10px">Edit Home Banner</h3>
+      <div class="bnr-mod-prev" id="bnrModalPrev">Banner Preview</div>
+      <div class="ed-grp">
+        <label class="ed-lbl">Banner Image URL (16:9 Ratio)</label>
+        <input type="url" id="ebImgUrl" class="finp" placeholder="https://iili.io/..." oninput="previewModalBanner(this.value)" />
+      </div>
+      <div class="ed-grp">
+        <label class="ed-lbl">Badge Tag (Optional)</label>
+        <input type="text" id="ebTag" class="finp" placeholder="e.g. MEGA OFFER" />
+      </div>
+      <div class="ed-grp">
+        <label class="ed-lbl">Heading Title (Optional)</label>
+        <input type="text" id="ebTitle" class="finp" placeholder="e.g. Free Delivery Today" />
+      </div>
+      <div class="ed-grp">
+        <label class="ed-lbl">Subtitle (Optional)</label>
+        <input type="text" id="ebSub" class="finp" placeholder="e.g. Order groceries in 45 mins" />
+      </div>
+      <div class="ed-grp" style="margin-bottom:14px">
+        <label class="ed-lbl">Click Link (e.g. stores.html)</label>
+        <input type="text" id="ebLink" class="finp" placeholder="stores.html" />
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" style="flex:1;background:#E2E8F0;border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer" onclick="bannerEditModal.classList.remove('open')">Cancel</button>
+        <button type="button" style="flex:1;background:var(--sky1);color:var(--w);border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer" onclick="saveBannerEdit()">Update Banner</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Button & Link Editor Modal -->
+  <div class="ed-ov" id="btnEditorModal" onclick="this.classList.remove('open')">
+    <div class="ed-box" onclick="event.stopPropagation()">
       <h3 style="font-size:15.5px;font-weight:800;margin-bottom:10px" id="btnModalHeading">Edit Button &amp; Link</h3>
-      <div style="margin-bottom:9px">
-        <label style="display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px">Button Text (Hindi)</label>
+      <div class="ed-grp">
+        <label class="ed-lbl">Button Text (Hindi)</label>
         <input type="text" id="btnTxtHiInp" class="finp" placeholder="e.g. अपनी दुकान रजिस्टर करें" />
       </div>
-      <div style="margin-bottom:9px">
-        <label style="display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px">Button Text (English)</label>
+      <div class="ed-grp">
+        <label class="ed-lbl">Button Text (English)</label>
         <input type="text" id="btnTxtEnInp" class="finp" placeholder="e.g. Register Your Store" />
       </div>
-      <div style="margin-bottom:13px">
-        <label style="display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px">Button Link (URL)</label>
+      <div class="ed-grp" style="margin-bottom:14px">
+        <label class="ed-lbl">Button Link (URL)</label>
         <input type="url" id="btnUrlInp" class="finp" placeholder="https://baharagora-online-stores.onrender.com" />
       </div>
       <div style="display:flex;gap:8px">
-        <button type="button" style="flex:1;background:#E2E8F0;border:none;border-radius:10px;padding:10px;font-weight:800;cursor:pointer" onclick="btnEditorModal.classList.remove('open')">Cancel</button>
-        <button type="button" style="flex:1;background:var(--sky1);color:var(--w);border:none;border-radius:10px;padding:10px;font-weight:800;cursor:pointer" onclick="saveBtnFromModal()">Done</button>
+        <button type="button" style="flex:1;background:#E2E8F0;border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer" onclick="btnEditorModal.classList.remove('open')">Cancel</button>
+        <button type="button" style="flex:1;background:var(--sky1);color:var(--w);border:none;border-radius:10px;padding:11px;font-weight:800;cursor:pointer" onclick="saveBtnFromModal()">Done</button>
       </div>
     </div>
   </div>
 
   <script src="admin.js"></script>
   <script>
+    // Ensure Firebase & Firestore are always available even if admin.js loads asynchronously
+    if (!firebase.apps.length) {
+      firebase.initializeApp({
+        apiKey: "AIzaSyDJpAJnpDwmgoTKFQfPcM-_viLC_2PsIBs",
+        authDomain: "baharagora-market.firebaseapp.com",
+        projectId: "baharagora-market",
+        storageBucket: "baharagora-market.firebasestorage.app",
+        messagingSenderId: "880763988361",
+        appId: "1:880763988361:web:987f88ff6ee4acba955958",
+        measurementId: "G-7J2D6YGGJY"
+      });
+    }
+    const adminDb = window.db || firebase.firestore();
+
     let edLang = "hi";
     let bannersState = [];
     let popularIdsState = [];
+    let editingBannerIdx = -1;
     let editingBtnIdx = -1;
 
     let popState = {
@@ -354,6 +448,13 @@
         { text: "Join Delivery Partner", textHi: "डिलीवरी पार्टनर बनें", url: "https://baharagora-delivery-patner.onrender.com" }
       ]
     };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
 
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -377,20 +478,26 @@
     }
 
     function renderEditorUI() {
-      // Render Banners list
+      // 1. Render Banners with Edit & Delete
       document.getElementById("bnrCountBadge").textContent = `${bannersState.length} Banners`;
       const bWrap = document.getElementById("bannerListWrap");
       bWrap.innerHTML = bannersState.length
         ? bannersState.map((b, i) => `
             <div class="bnr-item">
               <img class="bnr-thumb" src="${esc(b.image)}" alt="Banner" onerror="this.style.opacity='.3'" />
-              <div class="bnr-url">${esc(b.image)}</div>
-              <button type="button" class="del-x" onclick="removeBanner(${i})">Delete</button>
+              <div class="bnr-info">
+                <div class="bnr-tt">${esc(b.title || b.tag || ("Banner #" + (i + 1)))}</div>
+                <div class="bnr-url">${esc(b.image)}</div>
+              </div>
+              <div class="bnr-acts">
+                <button type="button" class="edit-x" onclick="openBannerEditor(${i})">Edit</button>
+                <button type="button" class="del-x" onclick="removeBanner(${i})">✕</button>
+              </div>
             </div>
           `).join("")
-        : `<div style="font-size:12px;color:var(--mut);text-align:center;padding:8px;">No banners added yet.</div>`;
+        : `<div style="font-size:12px;color:var(--mut);text-align:center;padding:10px;background:var(--bg);border-radius:10px;">No banners added yet. Paste a 16:9 image URL above.</div>`;
 
-      // Render Popup Visual Box
+      // 2. Render Live Popup Preview Box
       const isHi = edLang === "hi";
       document.getElementById("tabHi").classList.toggle("active", isHi);
       document.getElementById("tabEn").classList.toggle("active", !isHi);
@@ -411,14 +518,68 @@
         const label = isHi ? (b.textHi || b.text || "Button") : (b.text || b.textHi || "Button");
         return `
           <div class="lp-btn-row">
-            <div class="lp-cta-preview ${idx % 2 === 1 ? "sec" : ""}" onclick="openBtnEditor(${idx})" title="Click to edit button & link">${esc(label)}</div>
-            <button type="button" class="lp-btn-edit" onclick="openBtnEditor(${idx})" title="Edit Link">✎</button>
+            <div class="lp-cta-preview ${idx % 2 === 1 ? "sec" : ""}" onclick="openBtnEditor(${idx})">${esc(label)}</div>
+            <button type="button" class="lp-btn-edit" onclick="openBtnEditor(${idx})" title="Edit Button">✎</button>
             <button type="button" class="lp-btn-del" onclick="removePopupBtn(${idx})" title="Delete Button">✕</button>
           </div>
         `;
       }).join("");
     }
 
+    // Banner Add & Edit Functions
+    function addHomeBanner() {
+      const inp = document.getElementById("newBannerUrl");
+      const url = inp.value.trim();
+      if (!url) { showToast("Please paste a banner image URL first"); return; }
+      bannersState.push({ image: url, tag: "", title: "", sub: "", link: "stores.html" });
+      inp.value = "";
+      renderEditorUI();
+      showToast("Banner added! Click Save & Publish below.");
+    }
+
+    function openBannerEditor(idx) {
+      editingBannerIdx = idx;
+      const b = bannersState[idx];
+      if (!b) return;
+      document.getElementById("ebImgUrl").value = b.image || "";
+      document.getElementById("ebTag").value = b.tag || "";
+      document.getElementById("ebTitle").value = b.title || "";
+      document.getElementById("ebSub").value = b.sub || "";
+      document.getElementById("ebLink").value = b.link || "stores.html";
+      previewModalBanner(b.image || "");
+      document.getElementById("bannerEditModal").classList.add("open");
+    }
+
+    function previewModalBanner(url) {
+      const box = document.getElementById("bnrModalPrev");
+      const clean = (url || "").trim();
+      box.innerHTML = clean
+        ? `<img src="${esc(clean)}" alt="Banner Preview" onerror="this.parentNode.innerHTML='Invalid Image URL'"/>`
+        : "Paste Banner URL to Preview";
+    }
+
+    function saveBannerEdit() {
+      if (editingBannerIdx < 0 || !bannersState[editingBannerIdx]) return;
+      const img = document.getElementById("ebImgUrl").value.trim();
+      if (!img) { alert("Banner Image URL is required."); return; }
+      bannersState[editingBannerIdx] = {
+        image: img,
+        tag: document.getElementById("ebTag").value.trim(),
+        title: document.getElementById("ebTitle").value.trim(),
+        sub: document.getElementById("ebSub").value.trim(),
+        link: document.getElementById("ebLink").value.trim() || "stores.html"
+      };
+      document.getElementById("bannerEditModal").classList.remove("open");
+      renderEditorUI();
+      showToast("Banner updated! Click Save & Publish below.");
+    }
+
+    function removeBanner(idx) {
+      bannersState.splice(idx, 1);
+      renderEditorUI();
+    }
+
+    // Popup Editor Functions
     function switchEditorLang(lang) {
       syncInlineFieldsToState();
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -446,20 +607,6 @@
       popState.image = "";
       document.getElementById("popImgUrlInp").value = "";
       updatePopupImgPreview("");
-    }
-
-    function addHomeBanner() {
-      const inp = document.getElementById("newBannerUrl");
-      const url = inp.value.trim();
-      if (!url) return;
-      bannersState.push({ image: url, link: "stores.html" });
-      inp.value = "";
-      renderEditorUI();
-    }
-
-    function removeBanner(idx) {
-      bannersState.splice(idx, 1);
-      renderEditorUI();
     }
 
     function openBtnEditor(idx) {
@@ -504,7 +651,7 @@
     }
 
     function testAdminPopupSpeech() {
-      if (!("speechSynthesis" in window)) { alert("Speech not supported on this browser."); return; }
+      if (!("speechSynthesis" in window)) { showToast("Speech not supported"); return; }
       const btn = document.getElementById("adminSpeakBtn");
       const txt = document.getElementById("adminSpeakTxt");
       if (window.speechSynthesis.speaking) {
@@ -524,11 +671,12 @@
       window.speechSynthesis.speak(u);
     }
 
-    // Load existing homeConfig from Firestore once
-    let configLoaded = false;
-    db.collection("settings").doc("homeConfig").get().then(doc => {
-      if (doc.exists && !configLoaded) {
-        configLoaded = true;
+    // Real-time load from Firestore
+    let initialLoaded = false;
+    adminDb.collection("settings").doc("homeConfig").onSnapshot(doc => {
+      document.getElementById("syncBadge").textContent = "Live";
+      if (doc.exists && !initialLoaded) {
+        initialLoaded = true;
         const d = doc.data();
         bannersState = Array.isArray(d.banners) ? d.banners : [];
         popularIdsState = Array.isArray(d.popularStoreIds) ? d.popularStoreIds : [];
@@ -543,7 +691,9 @@
         }
         renderEditorUI();
       }
-    }).catch(() => {});
+    }, err => {
+      document.getElementById("syncBadge").textContent = "Auth Needed";
+    });
 
     async function saveHomeAndPopup() {
       syncInlineFieldsToState();
@@ -551,22 +701,22 @@
       saveBtn.disabled = true;
       saveBtn.textContent = "Saving & Publishing...";
 
-      // Give new ID when saved so customers see the fresh announcement
       popState.id = "POP_" + Date.now();
 
       try {
-        await db.collection("settings").doc("homeConfig").set({
+        await adminDb.collection("settings").doc("homeConfig").set({
           banners: bannersState,
           popularStoreIds: popularIdsState,
           popups: [popState],
           updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
 
+        showToast("Saved & Live on Customer App!");
         saveBtn.textContent = "Saved & Live on Customer App!";
         setTimeout(() => {
           saveBtn.disabled = false;
           saveBtn.textContent = "Save & Publish to Customer App";
-        }, 2000);
+        }, 1800);
       } catch (err) {
         saveBtn.disabled = false;
         saveBtn.textContent = "Save & Publish to Customer App";
@@ -575,7 +725,9 @@
     }
 
     renderEditorUI();
-    BGA.init({ isLoginPage: false });
+    if (window.BGA && typeof BGA.init === "function") {
+      BGA.init({ isLoginPage: false });
+    }
   </script>
 </body>
 </html>
