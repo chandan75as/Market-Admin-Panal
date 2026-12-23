@@ -7,211 +7,86 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
-:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--skym:#93C5FD;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--gold:#F59E0B;--goldl:#FEF3C7;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
+:root{--sky1:#1E7CE0;--sky2:#4AA6F8;--skyl:#EBF5FF;--grn:#3DB868;--grnd:#2E9E55;--grnl:#EAF9EF;--dng:#DC2626;--dngt:#FEF2F2;--bg:#F4F7FB;--w:#FFFFFF;--txt:#1E293B;--mut:#64748B;--bd:#E2E8F0;--sh:0 4px 14px rgba(30,124,224,.07)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 .app-shell{max-width:680px;width:100%;margin:0 auto;min-height:100vh;background:var(--bg)}
 .top-header{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);padding:13px 16px 18px;border-bottom-left-radius:24px;border-bottom-right-radius:24px;box-shadow:0 8px 24px rgba(30,124,224,.22);display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand-left{display:flex;align-items:center;gap:11px}
-.logo-box{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.85);overflow:hidden;cursor:pointer;flex-shrink:0;background:var(--w)}
-.logo-box img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.brand-title{font-size:16.5px;font-weight:800}.brand-sub{font-size:11px;color:rgba(255,255,255,.9);margin-top:1px}
-.header-actions{display:flex;align-items:center;gap:6px}
-.hdr-btn{background:rgba(255,255,255,.18);color:var(--w);border:1.5px solid rgba(255,255,255,.45);border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
-.hdr-btn.danger{background:var(--w);border:none;color:var(--dng)}
-.content{padding:14px 13px}
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:16px}
-@media(min-width:540px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
-.kpi-card{background:var(--w);border:1px solid var(--bd);border-radius:15px;padding:12px;box-shadow:var(--sh)}
-.kpi-card.highlight{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none}
-.kpi-lbl{font-size:11px;color:var(--mut);font-weight:700}.kpi-card.highlight .kpi-lbl{color:rgba(255,255,255,.9)}
-.kpi-val{font-size:19px;font-weight:800;margin-top:3px}
-.panel-card{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:15px;box-shadow:var(--sh);margin-bottom:16px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.sec-title{font-size:15px;font-weight:800}.sec-sub{font-size:11.5px;color:var(--mut);margin-top:1px}
-.badge{background:var(--skyl);color:var(--sky1);border:1px solid #BFDBFE;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.inp-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
-.inp,.txtarea{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;font-size:13px;color:var(--txt);background:var(--bg);outline:none}
-.txtarea{min-height:62px;resize:vertical}.inp:focus,.txtarea:focus{border-color:var(--sky1);background:var(--w)}
-.form-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}@media(min-width:520px){.form-grid.two{grid-template-columns:1fr 1fr}}
-.btn-primary{width:100%;background:var(--grn);color:var(--w);border:none;border-radius:11px;padding:11px 14px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn-primary.sky{background:var(--sky1)}.btn-primary:disabled{opacity:.6}
-.btn-preset{background:var(--skyl);color:var(--sky1);border:1px solid #BFDBFE;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;margin-bottom:10px;display:inline-flex;align-items:center;gap:5px}
-.lang-tabs{display:flex;gap:5px;background:var(--skyl);padding:4px;border-radius:10px;margin-bottom:10px;width:fit-content}
-.ltab{border:none;background:transparent;color:var(--sky1);padding:5px 11px;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer}.ltab.active{background:var(--sky1);color:var(--w)}
-
-/* Live Visual Popup Preview Box */
-.pop-live-box{border:2px solid var(--sky2);border-radius:18px;overflow:hidden;background:var(--w);margin-bottom:12px;box-shadow:0 8px 24px rgba(30,124,224,.12)}
-.pl-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;color:var(--w);font-weight:800;font-size:15px;position:relative;overflow:hidden}
-.pl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pl-bod{padding:12px 14px}
-.pl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
-.pl-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 8px;border-radius:6px;text-transform:uppercase}
-.pl-spk{border:1px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}
-.pl-spk.on{background:var(--grn);border-color:var(--grn);color:var(--w)}
-.pl-tt{font-size:15.5px;font-weight:800;margin-bottom:4px}.pl-ds{font-size:12.5px;color:var(--mut);line-height:1.45;margin-bottom:10px}
-.pl-btns{display:flex;flex-direction:column;gap:6px}
-.pl-btn{padding:9px;border-radius:10px;font-size:12px;font-weight:800;text-align:center;color:var(--w);background:var(--grn)}.pl-btn.sec{background:var(--sky1)}
-
-.list-col{display:flex;flex-direction:column;gap:9px;margin-top:12px}
-.item-card{border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:var(--bg)}
-.item-card.off{opacity:.62}
-.thumb-16-9{width:100%;aspect-ratio:16/9;background:var(--sky1);position:relative;overflow:hidden}
-.thumb-16-9 img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.08),rgba(15,23,42,.82));color:var(--w);padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end}
-.card-foot{padding:8px 11px;background:var(--w);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.act-grp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
-.sm-btn{border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--txt)}
-.sm-btn.edit{background:var(--skyl);color:var(--sky1);border-color:#BFDBFE}
-.sm-btn.del{background:var(--dngt);color:var(--dng);border-color:#FECACA}
-.sm-btn.on{background:var(--grnl);color:var(--grnd);border-color:#BBF7D0}
-
-.store-pick-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.store-pick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer}
-.store-pick-row.selected{border-color:var(--sky1);background:var(--skyl)}
-.sp-left{display:flex;align-items:center;gap:9px;min-width:0}
-.sp-logo{width:38px;height:38px;border-radius:10px;background:var(--w);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}
-.sp-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.sp-name{font-size:13px;font-weight:800}.sp-meta{font-size:11px;color:var(--mut)}
-.sp-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.sp-chk{width:18px;height:18px;accent-color:var(--sky1)}
-
-.ed-ov{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(3px);z-index:110;display:none;align-items:center;justify-content:center;padding:16px}
-.ed-ov.open{display:flex}
-.ed-box{width:100%;max-width:410px;max-height:90vh;overflow-y:auto;background:var(--w);border-radius:18px;padding:16px;border:2px solid var(--sky2)}
-.save-toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:120;display:none}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:680px;width:100%;background:var(--w);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:6px;z-index:45}
-.nav-tab{text-decoration:none;color:var(--mut);border-radius:11px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}
-.nav-tab.active{background:var(--skyl);color:var(--sky1)}
+.brand-left{display:flex;align-items:center;gap:9px}.logo-box{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.85);overflow:hidden;cursor:pointer;flex-shrink:0;background:var(--w)}.logo-box img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.brand-title{font-size:15.5px;font-weight:800}.brand-sub{font-size:10.5px;color:rgba(255,255,255,.9)}
+.header-actions{display:flex;align-items:center;gap:6px}.hdr-btn{background:rgba(255,255,255,.18);color:var(--w);border:1.5px solid rgba(255,255,255,.45);border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.hdr-btn.danger{background:var(--w);border:none;color:var(--dng)}
+.content{padding:14px 13px}.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:16px}@media(min-width:540px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}.kpi-card{background:var(--w);border:1px solid var(--bd);border-radius:15px;padding:12px;box-shadow:var(--sh)}.kpi-card.highlight{background:linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--w);border:none}.kpi-lbl{font-size:11px;color:var(--mut);font-weight:700}.kpi-card.highlight .kpi-lbl{color:rgba(255,255,255,.9)}.kpi-val{font-size:19px;font-weight:800;margin-top:3px}
+.panel-card{background:var(--w);border:1px solid var(--bd);border-radius:18px;padding:15px;box-shadow:var(--sh);margin-bottom:16px}.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.sec-title{font-size:15px;font-weight:800}.sec-sub{font-size:11.5px;color:var(--mut)}.badge{background:var(--skyl);color:var(--sky1);border:1px solid #BFDBFE;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.inp-lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mut);margin-bottom:4px}.inp,.txtarea{width:100%;padding:9px 11px;border:1.5px solid var(--bd);border-radius:10px;font-size:13px;color:var(--txt);background:var(--bg);outline:none}.txtarea{min-height:62px;resize:vertical}.inp:focus,.txtarea:focus{border-color:var(--sky1);background:var(--w)}.form-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}@media(min-width:520px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.btn-primary{width:100%;background:var(--grn);color:var(--w);border:none;border-radius:11px;padding:11px 14px;font-size:13.5px;font-weight:800;cursor:pointer}.btn-primary.sky{background:var(--sky1)}.btn-primary:disabled{opacity:.6}.btn-preset{background:var(--skyl);color:var(--sky1);border:1px solid #BFDBFE;border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;margin-bottom:10px}
+.lang-tabs{display:flex;gap:5px;background:var(--skyl);padding:4px;border-radius:10px;margin-bottom:10px;width:fit-content}.ltab{border:none;background:transparent;color:var(--sky1);padding:5px 11px;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer}.ltab.active{background:var(--sky1);color:var(--w)}
+.pop-live-box{border:2px solid var(--sky2);border-radius:18px;overflow:hidden;background:var(--w);margin-bottom:12px}.pl-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;color:var(--w);font-weight:800;font-size:15px;position:relative;overflow:hidden}.pl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.pl-bod{padding:12px 14px}.pl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.pl-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 8px;border-radius:6px}.pl-spk{border:1px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}.pl-spk.on{background:var(--grn);border-color:var(--grn);color:var(--w)}.pl-tt{font-size:15.5px;font-weight:800;margin-bottom:4px}.pl-ds{font-size:12.5px;color:var(--mut);line-height:1.45;margin-bottom:10px}.pl-btns{display:flex;flex-direction:column;gap:6px}.pl-btn{padding:9px;border-radius:10px;font-size:12px;font-weight:800;text-align:center;color:var(--w);background:var(--grn)}.pl-btn.sec{background:var(--sky1)}
+.list-col{display:flex;flex-direction:column;gap:9px;margin-top:12px}.item-card{border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:var(--bg)}.item-card.off{opacity:.62}.thumb-16-9{width:100%;aspect-ratio:16/9;background:var(--sky1);position:relative;overflow:hidden}.thumb-16-9 img{width:100%;height:100%;object-fit:cover;display:block}.thumb-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.08),rgba(15,23,42,.82));color:var(--w);padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end}.card-foot{padding:8px 11px;background:var(--w);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.act-grp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.sm-btn{border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--txt)}.sm-btn.edit{background:var(--skyl);color:var(--sky1);border-color:#BFDBFE}.sm-btn.del{background:var(--dngt);color:var(--dng);border-color:#FECACA}.sm-btn.on{background:var(--grnl);color:var(--grnd);border-color:#BBF7D0}
+.store-pick-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.store-pick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer}.store-pick-row.selected{border-color:var(--sky1);background:var(--skyl)}.sp-left{display:flex;align-items:center;gap:9px;min-width:0}.sp-logo{width:38px;height:38px;border-radius:10px;background:var(--w);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}.sp-logo img{width:100%;height:100%;object-fit:cover;display:block}.sp-name{font-size:13px;font-weight:800}.sp-meta{font-size:11px;color:var(--mut)}.sp-right{display:flex;align-items:center;gap:5px;flex-shrink:0}.sp-chk{width:18px;height:18px;accent-color:var(--sky1)}
+.ad-ov{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:200;opacity:0;pointer-events:none;transition:.2s}.ad-ov.open{opacity:1;pointer-events:auto}.ad-drw{position:fixed;top:0;left:0;bottom:0;width:270px;background:#FFF;z-index:210;transform:translateX(-100%);transition:.25s;display:flex;flex-direction:column;box-shadow:8px 0 28px rgba(0,0,0,.18)}.ad-drw.open{transform:translateX(0)}.ad-item{display:flex;align-items:center;gap:10px;padding:13px 16px;border:none;border-bottom:1px solid #E2E8F0;background:#FFF;width:100%;text-align:left;font-size:13.5px;font-weight:800;color:#1E293B;cursor:pointer}
+.ed-ov{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(3px);z-index:220;display:none;align-items:center;justify-content:center;padding:16px}.ed-ov.open{display:flex}.ed-box{width:100%;max-width:410px;max-height:90vh;overflow-y:auto;background:var(--w);border-radius:18px;padding:16px;border:2px solid var(--sky2)}
+.save-toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:250;display:none}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:680px;width:100%;background:var(--w);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:6px;z-index:45}.nav-tab{text-decoration:none;color:var(--mut);border-radius:11px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}.nav-tab.active{background:var(--skyl);color:var(--sky1)}
 </style>
 </head>
 <body>
 <div class="app-shell">
   <header class="top-header">
     <div class="brand-left">
+      <button type="button" class="hdr-btn" style="padding:7px" onclick="adminDrawerOv.classList.add('open');adminDrawer.classList.add('open')" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
       <div class="logo-box" onclick="BGA.openLogoModal()"><img src="https://iili.io/oIW0Ilj.png" alt="Logo"/></div>
-      <div><div class="brand-title">BG Market Super Admin</div><div class="brand-sub" id="hdrSub">Overview &amp; Customer Home Control</div></div>
+      <div><div class="brand-title">BG Market Admin</div><div class="brand-sub" id="hdrSub">Overview &amp; Control</div></div>
     </div>
-    <div class="header-actions">
-      <button class="hdr-btn" onclick="BGA.toggleLang()">HI / EN</button>
-      <button class="hdr-btn danger" onclick="BGA.logout()"><span id="logoutTxt">Logout</span></button>
-    </div>
+    <div class="header-actions"><button class="hdr-btn" onclick="BGA.toggleLang()">HI / EN</button><button class="hdr-btn danger" onclick="BGA.logout()"><span id="logoutTxt">Logout</span></button></div>
   </header>
-
   <main class="content">
-    <!-- ALL KPI DASHBOARD STATS INTACT -->
     <section class="kpi-grid">
       <div class="kpi-card highlight"><div class="kpi-lbl" id="kpiGmvLbl">Total GMV Sales</div><div class="kpi-val" id="kpiGmvVal">Rs. 0</div></div>
-      <div class="kpi-card highlight"><div class="kpi-lbl" id="kpiDelRevLbl">Delivery Revenue (Rs. 20x)</div><div class="kpi-val" id="kpiDelRevVal">Rs. 0</div></div>
+      <div class="kpi-card highlight"><div class="kpi-lbl" id="kpiDelRevLbl">Delivery Revenue</div><div class="kpi-val" id="kpiDelRevVal">Rs. 0</div></div>
       <div class="kpi-card"><div class="kpi-lbl" id="kpiLiveLbl">Live Active Orders</div><div class="kpi-val" id="kpiLiveVal">0</div></div>
       <div class="kpi-card"><div class="kpi-lbl" id="kpiStoresLbl">Registered Stores</div><div class="kpi-val" id="kpiStoresVal">0</div></div>
       <div class="kpi-card"><div class="kpi-lbl" id="kpiCustLbl">Total Customers</div><div class="kpi-val" id="kpiCustVal">0</div></div>
       <div class="kpi-card"><div class="kpi-lbl" id="kpiRidersLbl">Online Riders</div><div class="kpi-val" id="kpiRidersVal">0 / 0</div></div>
     </section>
 
-    <!-- SECTION 1: ADD & EDIT POPUP ANNOUNCEMENTS (WITH LIVE PREVIEW, SPEAKER & HI/EN) -->
     <section class="panel-card">
-      <div class="sec-head">
-        <div><div class="sec-title">Home Popup Announcements (Add &amp; Edit)</div><div class="sec-sub">Add new popups or edit existing ones with Hindi/English &amp; Speaker</div></div>
-        <span class="badge" id="popAnnBadge">0 Popups</span>
-      </div>
-
+      <div class="sec-head"><div><div class="sec-title">Home Popup Announcements (Add &amp; Edit)</div><div class="sec-sub">Hindi/English &amp; Speaker preview</div></div><span class="badge" id="popAnnBadge">0 Popups</span></div>
       <button type="button" class="btn-preset" onclick="fillDefaultRecruitPopup()">+ Auto-Fill Store &amp; Delivery Popup</button>
-
-      <!-- Live Customer Preview Box -->
-      <div class="lang-tabs">
-        <button type="button" class="ltab active" id="pvTabHi" onclick="setPvLang('hi')">Preview: हिंदी</button>
-        <button type="button" class="ltab" id="pvTabEn" onclick="setPvLang('en')">Preview: English</button>
-      </div>
-      <div class="pop-live-box">
-        <div class="pl-img" id="plImgBox"><span>Popup Image Preview (Optional)</span></div>
-        <div class="pl-bod">
-          <div class="pl-top">
-            <span class="pl-tag" id="plTag">BAHARAGORA MARKET</span>
-            <button type="button" class="pl-spk" id="plSpkBtn" onclick="speakPreviewPopup()">सुनें / Listen</button>
-          </div>
-          <div class="pl-tt" id="plTitle">Popup Headline Preview</div>
-          <div class="pl-ds" id="plBody">Type below to see exact customer popup message...</div>
-          <div class="pl-btns" id="plBtns"></div>
-        </div>
-      </div>
-
+      <div class="lang-tabs"><button type="button" class="ltab active" id="pvTabHi" onclick="setPvLang('hi')">Preview: हिंदी</button><button type="button" class="ltab" id="pvTabEn" onclick="setPvLang('en')">Preview: English</button></div>
+      <div class="pop-live-box"><div class="pl-img" id="plImgBox"><span>Popup Image Preview</span></div><div class="pl-bod"><div class="pl-top"><span class="pl-tag" id="plTag">BAHARAGORA MARKET</span><button type="button" class="pl-spk" id="plSpkBtn" onclick="speakPreviewPopup()">सुनें / Listen</button></div><div class="pl-tt" id="plTitle">Popup Headline Preview</div><div class="pl-ds" id="plBody">Message preview...</div><div class="pl-btns" id="plBtns"></div></div></div>
       <form onsubmit="savePopupForm(event)">
         <input type="hidden" id="editPopIdx" value="-1"/>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Tag (Hindi)</label><input id="popTagHi" class="inp" oninput="updatePopupLiveBox()" placeholder="बहरागोड़ा मार्केट अपडेट"/></div>
-          <div><label class="inp-lbl">Tag (English)</label><input id="popTag" class="inp" oninput="updatePopupLiveBox()" placeholder="BAHARAGORA MARKET"/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Headline (Hindi)</label><input id="popTitleHi" class="inp" oninput="updatePopupLiveBox()" placeholder="अपनी दुकान रजिस्टर करें"/></div>
-          <div><label class="inp-lbl">Headline (English) *</label><input id="popTitle" class="inp" required oninput="updatePopupLiveBox()" placeholder="Register Your Store"/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Message (Hindi)</label><textarea id="popBodyHi" class="txtarea" oninput="updatePopupLiveBox()" placeholder="हिंदी संदेश लिखें..."></textarea></div>
-          <div><label class="inp-lbl">Message (English) *</label><textarea id="popBody" class="txtarea" required oninput="updatePopupLiveBox()" placeholder="English message..."></textarea></div>
-        </div>
-        <div class="form-grid">
-          <div><label class="inp-lbl">16:9 Popup Image URL (Optional)</label><input type="url" id="popImg" class="inp" oninput="updatePopupLiveBox()" placeholder="https://iili.io/..."/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Button 1 Label (HI / EN)</label><input id="popBtn1TextHi" class="inp" style="margin-bottom:5px" oninput="updatePopupLiveBox()" placeholder="Hindi: दुकान रजिस्टर करें"/><input id="popBtn1Text" class="inp" oninput="updatePopupLiveBox()" placeholder="English: Register Store"/></div>
-          <div><label class="inp-lbl">Button 1 Link URL</label><input id="popBtn1Url" class="inp" oninput="updatePopupLiveBox()" placeholder="https://baharagora-online-stores.onrender.com"/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Button 2 Label (HI / EN)</label><input id="popBtn2TextHi" class="inp" style="margin-bottom:5px" oninput="updatePopupLiveBox()" placeholder="Hindi: डिलीवरी पार्टनर बनें"/><input id="popBtn2Text" class="inp" oninput="updatePopupLiveBox()" placeholder="English: Delivery Partner"/></div>
-          <div><label class="inp-lbl">Button 2 Link URL</label><input id="popBtn2Url" class="inp" oninput="updatePopupLiveBox()" placeholder="https://baharagora-delivery-patner.onrender.com"/></div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button type="submit" class="btn-primary sky" id="addPopBtn"><span id="popSubmitTxt">+ Add New Popup to Customer App</span></button>
-          <button type="button" class="sm-btn" id="cancelPopEditBtn" style="display:none;padding:0 14px" onclick="resetPopupForm()">Cancel</button>
-        </div>
+        <div class="form-grid two"><div><label class="inp-lbl">Tag (Hindi)</label><input id="popTagHi" class="inp" oninput="updatePopupLiveBox()"/></div><div><label class="inp-lbl">Tag (English)</label><input id="popTag" class="inp" oninput="updatePopupLiveBox()"/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Headline (Hindi)</label><input id="popTitleHi" class="inp" oninput="updatePopupLiveBox()"/></div><div><label class="inp-lbl">Headline (English) *</label><input id="popTitle" class="inp" required oninput="updatePopupLiveBox()"/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Message (Hindi)</label><textarea id="popBodyHi" class="txtarea" oninput="updatePopupLiveBox()"></textarea></div><div><label class="inp-lbl">Message (English) *</label><textarea id="popBody" class="txtarea" required oninput="updatePopupLiveBox()"></textarea></div></div>
+        <div class="form-grid"><div><label class="inp-lbl">16:9 Popup Image URL (Optional)</label><input type="url" id="popImg" class="inp" oninput="updatePopupLiveBox()"/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Button 1 Label (HI / EN)</label><input id="popBtn1TextHi" class="inp" style="margin-bottom:5px" oninput="updatePopupLiveBox()" placeholder="Hindi"/><input id="popBtn1Text" class="inp" oninput="updatePopupLiveBox()" placeholder="English"/></div><div><label class="inp-lbl">Button 1 Link URL</label><input id="popBtn1Url" class="inp" oninput="updatePopupLiveBox()"/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Button 2 Label (HI / EN)</label><input id="popBtn2TextHi" class="inp" style="margin-bottom:5px" oninput="updatePopupLiveBox()" placeholder="Hindi"/><input id="popBtn2Text" class="inp" oninput="updatePopupLiveBox()" placeholder="English"/></div><div><label class="inp-lbl">Button 2 Link URL</label><input id="popBtn2Url" class="inp" oninput="updatePopupLiveBox()"/></div></div>
+        <div style="display:flex;gap:8px"><button type="submit" class="btn-primary sky" id="addPopBtn"><span id="popSubmitTxt">+ Add New Popup</span></button><button type="button" class="sm-btn" id="cancelPopEditBtn" style="display:none;padding:0 14px" onclick="resetPopupForm()">Cancel</button></div>
       </form>
-
       <div class="list-col" id="activePopupsList"></div>
     </section>
 
-    <!-- SECTION 2: 16:9 HOME BANNERS (ADD & EDIT) -->
     <section class="panel-card">
-      <div class="sec-head">
-        <div><div class="sec-title">Home Page 16:9 Banners (Add &amp; Edit)</div><div class="sec-sub">Add or edit 16:9 image banners &amp; links</div></div>
-        <span class="badge" id="bnCountBadge">0 Banners</span>
-      </div>
-
+      <div class="sec-head"><div><div class="sec-title">Home Page 16:9 Banners (Add &amp; Edit)</div><div class="sec-sub">Add or edit 16:9 banners &amp; links</div></div><span class="badge" id="bnCountBadge">0 Banners</span></div>
       <form onsubmit="saveBannerForm(event)">
         <input type="hidden" id="editBnIdx" value="-1"/>
-        <div class="form-grid">
-          <div><label class="inp-lbl">Banner Image URL (16:9 Ratio) *</label><input type="url" id="bnImgUrl" class="inp" required placeholder="https://iili.io/..."/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Tag (Optional)</label><input id="bnTag" class="inp" placeholder="e.g. Baharagora Express"/></div>
-          <div><label class="inp-lbl">Title (Optional)</label><input id="bnTitle" class="inp" placeholder="e.g. Free Delivery Today"/></div>
-        </div>
-        <div class="form-grid two">
-          <div><label class="inp-lbl">Subtitle (Optional)</label><input id="bnSub" class="inp" placeholder="e.g. Order in 45 mins"/></div>
-          <div><label class="inp-lbl">Click Link</label><input id="bnLink" class="inp" value="stores.html" placeholder="stores.html"/></div>
-        </div>
-        <div style="display:flex;gap:8px">
-          <button type="submit" class="btn-primary sky" id="addBnBtn"><span id="bnSubmitTxt">+ Add 16:9 Banner</span></button>
-          <button type="button" class="sm-btn" id="cancelBnEditBtn" style="display:none;padding:0 14px" onclick="resetBannerForm()">Cancel</button>
-        </div>
+        <div class="form-grid"><div><label class="inp-lbl">Banner Image URL (16:9 Ratio) *</label><input type="url" id="bnImgUrl" class="inp" required/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Tag</label><input id="bnTag" class="inp"/></div><div><label class="inp-lbl">Title</label><input id="bnTitle" class="inp"/></div></div>
+        <div class="form-grid two"><div><label class="inp-lbl">Subtitle</label><input id="bnSub" class="inp"/></div><div><label class="inp-lbl">Click Link</label><input id="bnLink" class="inp" value="stores.html"/></div></div>
+        <div style="display:flex;gap:8px"><button type="submit" class="btn-primary sky" id="addBnBtn"><span id="bnSubmitTxt">+ Add 16:9 Banner</span></button><button type="button" class="sm-btn" id="cancelBnEditBtn" style="display:none;padding:0 14px" onclick="resetBannerForm()">Cancel</button></div>
       </form>
-
       <div class="list-col" id="activeBannersList"></div>
     </section>
 
-    <!-- SECTION 3: POPULAR STORES IN BAHARAGORA -->
     <section class="panel-card">
-      <div class="sec-head">
-        <div><div class="sec-title">Popular Stores in Baharagora</div><div class="sec-sub">Select &amp; arrange stores on Customer Home</div></div>
-        <span class="badge" id="popCountBadge">0 Selected</span>
-      </div>
+      <div class="sec-head"><div><div class="sec-title">Popular Stores in Baharagora</div><div class="sec-sub">Select &amp; arrange stores on Home</div></div><span class="badge" id="popCountBadge">0 Selected</span></div>
       <div class="store-pick-list" id="popularStoresPicker"></div>
       <button type="button" class="btn-primary" id="savePopBtn" onclick="savePopularStores()">Save Popular Stores Selection</button>
     </section>
   </main>
 
   <div class="save-toast" id="saveToast">Saved!</div>
-
   <nav class="bottom-nav">
     <a href="dashboard.html" class="nav-tab active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span id="navDash">Dashboard</span></a>
     <a href="stores.html" class="nav-tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="navStores">Stores</span></a>
@@ -220,190 +95,114 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
   </nav>
 </div>
 
-<div class="ed-ov" id="logoModal" onclick="BGA.closeLogoModal()">
-  <div class="ed-box" style="max-width:320px;text-align:center" onclick="event.stopPropagation()">
-    <img src="https://iili.io/oIW0Ilj.png" alt="Logo" style="width:100%;border-radius:12px"/>
+<div class="ad-ov" id="adminDrawerOv" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open')"></div>
+<aside class="ad-drw" id="adminDrawer">
+  <div style="background:linear-gradient(135deg,#1E7CE0,#4AA6F8);color:#FFF;padding:18px 16px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center"><span>Admin Menu</span><button type="button" style="background:rgba(255,255,255,.22);border:none;color:#FFF;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open')">×</button></div>
+  <button type="button" class="ad-item" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open');openAdminSettings()"><span>Platform Settings &amp; Charges</span></button>
+</aside>
+
+<div class="ed-ov" id="adminSettingsModal" onclick="this.classList.remove('open')">
+  <div class="ed-box" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:16px;font-weight:800">Platform Settings &amp; Charges</h3><button type="button" class="sm-btn" onclick="adminSettingsModal.classList.remove('open')">×</button></div>
+    <form onsubmit="savePlatformSettings(event)">
+      <div class="form-grid two"><div><label class="inp-lbl">Delivery Charge (Rs.)</label><input type="number" id="setDelFee" class="inp" min="0" value="20"/></div><div><label class="inp-lbl">Platform Fee (Rs.)</label><input type="number" id="setPlatFee" class="inp" min="0" value="0"/></div></div>
+      <div class="form-grid two"><div><label class="inp-lbl">Late-Night Fee (Rs.)</label><input type="number" id="setNightFee" class="inp" min="0" value="15"/></div><div><label class="inp-lbl">Min Grocery Order (Rs.)</label><input type="number" id="setMinGroc" class="inp" min="0" value="99"/></div></div>
+      <div class="form-grid two"><div><label class="inp-lbl">Hotel Advance (%)</label><input type="number" id="setAdvPct" class="inp" min="1" max="100" value="25"/></div><div><label class="inp-lbl">UPI ID (Optional)</label><input type="text" id="setUpiId" class="inp" placeholder="name@upi"/></div></div>
+      <div style="margin-bottom:12px"><label class="inp-lbl">Home YouTube Video Popup Link (Blank = Off)</label><input type="url" id="setYtUrl" class="inp" placeholder="https://youtube.com/shorts/..."/></div>
+      <button type="submit" class="btn-primary">Save All Settings Live</button>
+    </form>
   </div>
 </div>
+
+<div class="ed-ov" id="logoModal" onclick="BGA.closeLogoModal()"><div class="ed-box" style="max-width:320px;text-align:center" onclick="event.stopPropagation()"><img src="https://iili.io/oIW0Ilj.png" alt="Logo" style="width:100%;border-radius:12px"/></div></div>
 
 <script src="admin.js"></script>
 <script>
 const DEFAULT_RECRUIT_POPUP={id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET",tagHi:"बहरागोड़ा मार्केट अपडेट",title:"Register Your Store or Join Delivery Team",titleHi:"अपनी दुकान रजिस्टर करें या डिलीवरी टीम से जुड़ें",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",bodyHi:"अपनी दुकान को ऑनलाइन जोड़ने या डिलीवरी बॉय बनने के लिए नीचे दिए बटन पर क्लिक करें।",btn1Text:"Register Store",btn1TextHi:"अपनी दुकान रजिस्टर करें",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job",btn2TextHi:"डिलीवरी पार्टनर बनें",btn2Url:"https://baharagora-delivery-patner.onrender.com"};
-let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP]},pvLang="hi";
+let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP],ytVideoUrl:""},pvLang="hi";
 try{const c=localStorage.getItem("bga_home_cfg");if(c)homeConfig=JSON.parse(c);}catch(e){}
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function showToast(m){saveToast.textContent=m;saveToast.style.display="block";clearTimeout(window._tT);window._tT=setTimeout(()=>saveToast.style.display="none",2400);}
 
-function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
-function showToast(m){const e=saveToast;e.textContent=m;e.style.display="block";clearTimeout(window._tT);window._tT=setTimeout(()=>e.style.display="none",2400);}
-
-function setPvLang(l){
-  pvLang=l;
-  pvTabHi.classList.toggle("active",l==="hi");
-  pvTabEn.classList.toggle("active",l==="en");
-  updatePopupLiveBox();
+async function openAdminSettings(){
+  adminSettingsModal.classList.add("open");
+  const [pDoc,hDoc]=await Promise.all([db.collection("settings").doc("platformConfig").get(),db.collection("settings").doc("homeConfig").get()]);
+  if(pDoc.exists){const d=pDoc.data();setDelFee.value=d.deliveryFee??20;setPlatFee.value=d.platformFee??0;setNightFee.value=d.lateNightFee??15;setMinGroc.value=d.minGroceryOrder??99;setAdvPct.value=d.restaurantAdvancePct??25;setUpiId.value=d.upiId||"";}
+  if(hDoc.exists)setYtUrl.value=hDoc.data().ytVideoUrl||"";
 }
-
+async function savePlatformSettings(e){
+  e.preventDefault();
+  await Promise.all([
+    db.collection("settings").doc("platformConfig").set({deliveryFee:Number(setDelFee.value||0),platformFee:Number(setPlatFee.value||0),lateNightFee:Number(setNightFee.value||0),minGroceryOrder:Number(setMinGroc.value||0),restaurantAdvancePct:Number(setAdvPct.value||25),upiId:setUpiId.value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}),
+    db.collection("settings").doc("homeConfig").set({ytVideoUrl:setYtUrl.value.trim()},{merge:true})
+  ]);
+  adminSettingsModal.classList.remove("open");showToast("All Platform Settings Saved Live!");
+}
+function setPvLang(l){pvLang=l;pvTabHi.classList.toggle("active",l==="hi");pvTabEn.classList.toggle("active",l==="en");updatePopupLiveBox();}
 function updatePopupLiveBox(){
-  const isHi=pvLang==="hi";
-  const img=popImg.value.trim();
-  const tag=(isHi?popTagHi.value.trim():popTag.value.trim())||popTag.value.trim()||popTagHi.value.trim()||"BAHARAGORA MARKET";
-  const tt=(isHi?popTitleHi.value.trim():popTitle.value.trim())||popTitle.value.trim()||popTitleHi.value.trim()||"Popup Headline Preview";
-  const bd=(isHi?popBodyHi.value.trim():popBody.value.trim())||popBody.value.trim()||popBodyHi.value.trim()||"Message preview...";
+  const hi=pvLang==="hi",img=popImg.value.trim();
+  const tag=(hi?popTagHi.value.trim():popTag.value.trim())||popTag.value.trim()||popTagHi.value.trim()||"BAHARAGORA MARKET";
+  const tt=(hi?popTitleHi.value.trim():popTitle.value.trim())||popTitle.value.trim()||popTitleHi.value.trim()||"Popup Headline Preview";
+  const bd=(hi?popBodyHi.value.trim():popBody.value.trim())||popBody.value.trim()||popBodyHi.value.trim()||"Message preview...";
   plImgBox.innerHTML=img?`<img src="${esc(img)}" alt="" onerror="this.remove()"/>`:`<span>${esc(tt)}</span>`;
   plTag.textContent=tag;plTitle.textContent=tt;plBody.textContent=bd;
-  const b1=(isHi?popBtn1TextHi.value.trim():popBtn1Text.value.trim())||popBtn1Text.value.trim()||popBtn1TextHi.value.trim();
-  const b2=(isHi?popBtn2TextHi.value.trim():popBtn2Text.value.trim())||popBtn2Text.value.trim()||popBtn2TextHi.value.trim();
+  const b1=(hi?popBtn1TextHi.value.trim():popBtn1Text.value.trim())||popBtn1Text.value.trim()||popBtn1TextHi.value.trim();
+  const b2=(hi?popBtn2TextHi.value.trim():popBtn2Text.value.trim())||popBtn2Text.value.trim()||popBtn2TextHi.value.trim();
   plBtns.innerHTML=(b1?`<div class="pl-btn">${esc(b1)}</div>`:"")+(b2?`<div class="pl-btn sec">${esc(b2)}</div>`:"");
 }
-
 function speakPreviewPopup(){
   if(!("speechSynthesis" in window))return showToast("Audio not supported");
   if(speechSynthesis.speaking){speechSynthesis.cancel();plSpkBtn.classList.remove("on");return;}
-  const u=new SpeechSynthesisUtterance((plTitle.textContent+". "+plBody.textContent).replace(/https?:\/\/\S+/g,""));
-  u.lang=pvLang==="hi"?"hi-IN":"en-IN";u.rate=.95;
-  u.onstart=()=>plSpkBtn.classList.add("on");
-  u.onend=u.onerror=()=>plSpkBtn.classList.remove("on");
-  speechSynthesis.speak(u);
+  const u=new SpeechSynthesisUtterance((plTitle.textContent+". "+plBody.textContent).replace(/https?:\/\/\S+/g,""));u.lang=pvLang==="hi"?"hi-IN":"en-IN";u.rate=.95;
+  u.onstart=()=>plSpkBtn.classList.add("on");u.onend=u.onerror=()=>plSpkBtn.classList.remove("on");speechSynthesis.speak(u);
 }
-
 function fillDefaultRecruitPopup(){
-  popTag.value=DEFAULT_RECRUIT_POPUP.tag;popTagHi.value=DEFAULT_RECRUIT_POPUP.tagHi;
-  popTitle.value=DEFAULT_RECRUIT_POPUP.title;popTitleHi.value=DEFAULT_RECRUIT_POPUP.titleHi;
-  popBody.value=DEFAULT_RECRUIT_POPUP.body;popBodyHi.value=DEFAULT_RECRUIT_POPUP.bodyHi;
-  popBtn1Text.value=DEFAULT_RECRUIT_POPUP.btn1Text;popBtn1TextHi.value=DEFAULT_RECRUIT_POPUP.btn1TextHi;popBtn1Url.value=DEFAULT_RECRUIT_POPUP.btn1Url;
-  popBtn2Text.value=DEFAULT_RECRUIT_POPUP.btn2Text;popBtn2TextHi.value=DEFAULT_RECRUIT_POPUP.btn2TextHi;popBtn2Url.value=DEFAULT_RECRUIT_POPUP.btn2Url;
-  updatePopupLiveBox();
+  popTag.value=DEFAULT_RECRUIT_POPUP.tag;popTagHi.value=DEFAULT_RECRUIT_POPUP.tagHi;popTitle.value=DEFAULT_RECRUIT_POPUP.title;popTitleHi.value=DEFAULT_RECRUIT_POPUP.titleHi;popBody.value=DEFAULT_RECRUIT_POPUP.body;popBodyHi.value=DEFAULT_RECRUIT_POPUP.bodyHi;
+  popBtn1Text.value=DEFAULT_RECRUIT_POPUP.btn1Text;popBtn1TextHi.value=DEFAULT_RECRUIT_POPUP.btn1TextHi;popBtn1Url.value=DEFAULT_RECRUIT_POPUP.btn1Url;popBtn2Text.value=DEFAULT_RECRUIT_POPUP.btn2Text;popBtn2TextHi.value=DEFAULT_RECRUIT_POPUP.btn2TextHi;popBtn2Url.value=DEFAULT_RECRUIT_POPUP.btn2Url;updatePopupLiveBox();
 }
-
-function editPopupItem(idx){
-  const p=homeConfig.popups[idx];if(!p)return;
-  editPopIdx.value=idx;
-  popTag.value=p.tag||"";popTagHi.value=p.tagHi||"";
-  popTitle.value=p.title||"";popTitleHi.value=p.titleHi||"";
-  popBody.value=p.body||"";popBodyHi.value=p.bodyHi||"";
-  popImg.value=p.image||"";
-  popBtn1Text.value=p.btn1Text||"";popBtn1TextHi.value=p.btn1TextHi||"";popBtn1Url.value=p.btn1Url||"";
-  popBtn2Text.value=p.btn2Text||"";popBtn2TextHi.value=p.btn2TextHi||"";popBtn2Url.value=p.btn2Url||"";
-  popSubmitTxt.textContent="Update Popup Live";
-  cancelPopEditBtn.style.display="inline-block";
-  updatePopupLiveBox();
-  plImgBox.scrollIntoView({behavior:"smooth"});
+function editPopupItem(i){
+  const p=homeConfig.popups[i];if(!p)return;editPopIdx.value=i;popTag.value=p.tag||"";popTagHi.value=p.tagHi||"";popTitle.value=p.title||"";popTitleHi.value=p.titleHi||"";popBody.value=p.body||"";popBodyHi.value=p.bodyHi||"";popImg.value=p.image||"";
+  popBtn1Text.value=p.btn1Text||"";popBtn1TextHi.value=p.btn1TextHi||"";popBtn1Url.value=p.btn1Url||"";popBtn2Text.value=p.btn2Text||"";popBtn2TextHi.value=p.btn2TextHi||"";popBtn2Url.value=p.btn2Url||"";popSubmitTxt.textContent="Update Popup Live";cancelPopEditBtn.style.display="inline-block";updatePopupLiveBox();plImgBox.scrollIntoView({behavior:"smooth"});
 }
-
-function resetPopupForm(){
-  editPopIdx.value="-1";
-  [popTag,popTagHi,popTitle,popTitleHi,popBody,popBodyHi,popImg,popBtn1Text,popBtn1TextHi,popBtn1Url,popBtn2Text,popBtn2TextHi,popBtn2Url].forEach(i=>i.value="");
-  popSubmitTxt.textContent="+ Add New Popup to Customer App";
-  cancelPopEditBtn.style.display="none";
-  updatePopupLiveBox();
-}
-
-function editBannerItem(idx){
-  const b=homeConfig.banners[idx];if(!b)return;
-  editBnIdx.value=idx;
-  bnImgUrl.value=b.image||"";bnTag.value=b.tag||"";bnTitle.value=b.title||"";bnSub.value=b.sub||"";bnLink.value=b.link||"stores.html";
-  bnSubmitTxt.textContent="Update Banner Live";
-  cancelBnEditBtn.style.display="inline-block";
-  bnImgUrl.focus();
-}
-
-function resetBannerForm(){
-  editBnIdx.value="-1";
-  bnImgUrl.value="";bnTag.value="";bnTitle.value="";bnSub.value="";bnLink.value="stores.html";
-  bnSubmitTxt.textContent="+ Add 16:9 Banner";
-  cancelBnEditBtn.style.display="none";
-}
+function resetPopupForm(){editPopIdx.value="-1";[popTag,popTagHi,popTitle,popTitleHi,popBody,popBodyHi,popImg,popBtn1Text,popBtn1TextHi,popBtn1Url,popBtn2Text,popBtn2TextHi,popBtn2Url].forEach(i=>i.value="");popSubmitTxt.textContent="+ Add New Popup";cancelPopEditBtn.style.display="none";updatePopupLiveBox();}
+function editBannerItem(i){const b=homeConfig.banners[i];if(!b)return;editBnIdx.value=i;bnImgUrl.value=b.image||"";bnTag.value=b.tag||"";bnTitle.value=b.title||"";bnSub.value=b.sub||"";bnLink.value=b.link||"stores.html";bnSubmitTxt.textContent="Update Banner Live";cancelBnEditBtn.style.display="inline-block";bnImgUrl.focus();}
+function resetBannerForm(){editBnIdx.value="-1";bnImgUrl.value="";bnTag.value="";bnTitle.value="";bnSub.value="";bnLink.value="stores.html";bnSubmitTxt.textContent="+ Add 16:9 Banner";cancelBnEditBtn.style.display="none";}
 
 db.collection("settings").doc("homeConfig").onSnapshot(doc=>{
-  if(doc.exists){
-    const d=doc.data();
-    homeConfig={banners:Array.isArray(d.banners)?d.banners:[],popularStoreIds:Array.isArray(d.popularStoreIds)?d.popularStoreIds:[],popups:Array.isArray(d.popups)?d.popups:[DEFAULT_RECRUIT_POPUP]};
-  }
-  try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(e){}
-  renderDashboard();
+  if(doc.exists){const d=doc.data();homeConfig={banners:d.banners||[],popularStoreIds:d.popularStoreIds||[],popups:d.popups||[DEFAULT_RECRUIT_POPUP],ytVideoUrl:d.ytVideoUrl||""};}
+  try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(e){}renderDashboard();
 });
-
-async function persistHomeConfig(msg){
-  await db.collection("settings").doc("homeConfig").set({banners:homeConfig.banners||[],popularStoreIds:homeConfig.popularStoreIds||[],popups:homeConfig.popups||[],updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-  if(msg)showToast(msg);
-}
+async function persistHomeConfig(msg){await db.collection("settings").doc("homeConfig").set({banners:homeConfig.banners||[],popularStoreIds:homeConfig.popularStoreIds||[],popups:homeConfig.popups||[],ytVideoUrl:homeConfig.ytVideoUrl||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});if(msg)showToast(msg);}
 
 function renderDashboard(){
   const t=BGA.t.bind(BGA);
-  hdrSub.textContent=t("Overview & Customer Home Control","ओवरव्यू और कस्टमर होम कंट्रोल");
-  logoutTxt.textContent=t("Logout","लॉगआउट");
-  kpiGmvLbl.textContent=t("Total GMV Sales","कुल बिक्री (GMV)");
-  kpiDelRevLbl.textContent=t("Delivery Revenue (Rs. 20x)","डिलीवरी आय (Rs. 20x)");
-  kpiLiveLbl.textContent=t("Live Active Orders","लाइव सक्रिय ऑर्डर");
-  kpiStoresLbl.textContent=t("Registered Stores","रजिस्टर्ड दुकानें");
-  kpiCustLbl.textContent=t("Total Customers","कुल ग्राहक");
-  kpiRidersLbl.textContent=t("Online Riders","ऑनलाइन राइडर्स");
+  hdrSub.textContent=t("Overview & Control","ओवरव्यू और कंट्रोल");logoutTxt.textContent=t("Logout","लॉगआउट");
+  kpiGmvLbl.textContent=t("Total GMV Sales","कुल बिक्री (GMV)");kpiDelRevLbl.textContent=t("Delivery Revenue","डिलीवरी आय");kpiLiveLbl.textContent=t("Live Active Orders","लाइव ऑर्डर");kpiStoresLbl.textContent=t("Registered Stores","दुकानें");kpiCustLbl.textContent=t("Total Customers","कुल ग्राहक");kpiRidersLbl.textContent=t("Online Riders","ऑनलाइन राइडर्स");
   navDash.textContent=t("Dashboard","डैशबोर्ड");navStores.textContent=t("Stores","दुकानें");navOrders.textContent=t("Orders","ऑर्डर");navUsers.textContent=t("Users","यूजर");
-
   const valid=BGA.orders.filter(o=>o.status!=="Cancelled by Store");
   kpiGmvVal.textContent="Rs. "+valid.reduce((s,o)=>s+Number(o.total||0),0).toLocaleString("en-IN");
   kpiDelRevVal.textContent="Rs. "+(BGA.orders.filter(o=>o.status==="Delivered").length*20).toLocaleString("en-IN");
   kpiLiveVal.textContent=BGA.orders.filter(o=>o.status!=="Delivered"&&o.status!=="Cancelled by Store").length;
-  kpiStoresVal.textContent=BGA.stores.length;
-  kpiCustVal.textContent=BGA.users.length;
-  kpiRidersVal.textContent=`${BGA.riders.filter(r=>r.isOnline===true).length} / ${BGA.riders.length}`;
-
-  const popups=homeConfig.popups||[];
-  popAnnBadge.textContent=`${popups.length} Popups`;
-  activePopupsList.innerHTML=popups.length?popups.map((p,i)=>{
-    const on=p.active!==false;
-    return`<div class="item-card ${on?"":"off"}">${p.image?`<div class="thumb-16-9"><img src="${esc(p.image)}" alt=""/></div>`:""}<div style="padding:11px;background:var(--w);border-bottom:1px solid var(--bd)"><div style="font-size:13.5px;font-weight:800">#${i+1} ${esc(p.title||p.titleHi||"Popup")}</div><div style="font-size:12px;color:var(--mut);margin-top:3px">${esc(p.body||p.bodyHi||"")}</div></div><div class="card-foot"><div class="act-grp"><button type="button" class="sm-btn ${on?"on":""}" onclick="togglePopupActive(${i})">${on?"ON":"OFF"}</button><button type="button" class="sm-btn edit" onclick="editPopupItem(${i})">Edit</button>${i>0?`<button type="button" class="sm-btn" onclick="movePopup(${i},-1)">&#9650;</button>`:""}${i<popups.length-1?`<button type="button" class="sm-btn" onclick="movePopup(${i},1)">&#9660;</button>`:""}</div><button type="button" class="sm-btn del" onclick="removePopup(${i})">Delete</button></div></div>`;
-  }).join(""):`<div style="font-size:12px;color:var(--mut);text-align:center;padding:8px">No popups active.</div>`;
-
-  const banners=homeConfig.banners||[];
-  bnCountBadge.textContent=`${banners.length} Banners`;
-  activeBannersList.innerHTML=banners.length?banners.map((b,i)=>`<div class="item-card"><div class="thumb-16-9"><img src="${esc(b.image)}" alt=""/>${(b.tag||b.title||b.sub)?`<div class="thumb-ov"><div style="font-size:10px;font-weight:800;color:#BAE6FD">${esc(b.tag||"")}</div><div style="font-size:13.5px;font-weight:800">${esc(b.title||"")}</div><div style="font-size:11px">${esc(b.sub||"")}</div></div>`:""}</div><div class="card-foot"><span style="font-size:11px;color:var(--mut);font-weight:700">Link: ${esc(b.link||"stores.html")}</span><div class="act-grp"><button type="button" class="sm-btn edit" onclick="editBannerItem(${i})">Edit</button><button type="button" class="sm-btn del" onclick="removeBanner(${i})">Delete</button></div></div></div>`).join(""):`<div style="font-size:12px;color:var(--mut);text-align:center;padding:8px">No 16:9 banners added yet.</div>`;
-
-  const activeSt=BGA.stores.filter(s=>!s.isSuspended),sel=homeConfig.popularStoreIds||[];
-  popCountBadge.textContent=`${sel.length} Selected`;
+  kpiStoresVal.textContent=BGA.stores.length;kpiCustVal.textContent=BGA.users.length;kpiRidersVal.textContent=`${BGA.riders.filter(r=>r.isOnline===true).length} / ${BGA.riders.length}`;
+  const popups=homeConfig.popups||[];popAnnBadge.textContent=`${popups.length} Popups`;
+  activePopupsList.innerHTML=popups.length?popups.map((p,i)=>{const on=p.active!==false;return`<div class="item-card ${on?"":"off"}">${p.image?`<div class="thumb-16-9"><img src="${esc(p.image)}" alt=""/></div>`:""}<div style="padding:11px;background:var(--w);border-bottom:1px solid var(--bd)"><div style="font-size:13.5px;font-weight:800">#${i+1} ${esc(p.title||p.titleHi||"Popup")}</div><div style="font-size:12px;color:var(--mut);margin-top:3px">${esc(p.body||p.bodyHi||"")}</div></div><div class="card-foot"><div class="act-grp"><button type="button" class="sm-btn ${on?"on":""}" onclick="togglePopupActive(${i})">${on?"ON":"OFF"}</button><button type="button" class="sm-btn edit" onclick="editPopupItem(${i})">Edit</button>${i>0?`<button type="button" class="sm-btn" onclick="movePopup(${i},-1)">&#9650;</button>`:""}${i<popups.length-1?`<button type="button" class="sm-btn" onclick="movePopup(${i},1)">&#9660;</button>`:""}</div><button type="button" class="sm-btn del" onclick="removePopup(${i})">Delete</button></div></div>`;}).join(""):`<div style="font-size:12px;color:var(--mut);text-align:center;padding:8px">No popups active.</div>`;
+  const banners=homeConfig.banners||[];bnCountBadge.textContent=`${banners.length} Banners`;
+  activeBannersList.innerHTML=banners.length?banners.map((b,i)=>`<div class="item-card"><div class="thumb-16-9"><img src="${esc(b.image)}" alt=""/>${(b.tag||b.title||b.sub)?`<div class="thumb-ov"><div style="font-size:10px;font-weight:800;color:#BAE6FD">${esc(b.tag||"")}</div><div style="font-size:13.5px;font-weight:800">${esc(b.title||"")}</div><div style="font-size:11px">${esc(b.sub||"")}</div></div>`:""}</div><div class="card-foot"><span style="font-size:11px;color:var(--mut);font-weight:700">Link: ${esc(b.link||"stores.html")}</span><div class="act-grp"><button type="button" class="sm-btn edit" onclick="editBannerItem(${i})">Edit</button><button type="button" class="sm-btn del" onclick="removeBanner(${i})">Delete</button></div></div></div>`).join(""):`<div style="font-size:12px;color:var(--mut);text-align:center;padding:8px">No banners yet.</div>`;
+  const activeSt=BGA.stores.filter(s=>!s.isSuspended),sel=homeConfig.popularStoreIds||[];popCountBadge.textContent=`${sel.length} Selected`;
   const ordered=[...sel.map(id=>activeSt.find(s=>(s.uid||s.id)===id)).filter(Boolean),...activeSt.filter(s=>!sel.includes(s.uid||s.id))];
-  popularStoresPicker.innerHTML=ordered.length?ordered.map(s=>{
-    const sid=s.uid||s.id,chk=sel.includes(sid),rk=sel.indexOf(sid);
-    return`<div class="store-pick-row ${chk?"selected":""}" onclick="toggleStorePick('${esc(sid)}')"><div class="sp-left"><div class="sp-logo">${s.logo?`<img src="${esc(s.logo)}" alt=""/>`:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`}</div><div style="min-width:0"><div class="sp-name">${chk?`#${rk+1} `:""}${esc(s.name)}</div><div class="sp-meta">${esc(s.category||"General")} | ${esc(s.area||"Baharagora")}</div></div></div><div class="sp-right" onclick="event.stopPropagation()">${chk?`<button type="button" class="sm-btn" onclick="movePopularStore('${esc(sid)}',-1)">&#9650;</button><button type="button" class="sm-btn" onclick="movePopularStore('${esc(sid)}',1)">&#9660;</button>`:""}<input type="checkbox" class="sp-chk" ${chk?"checked":""} onchange="toggleStorePick('${esc(sid)}')"/></div></div>`;
-  }).join(""):`<div style="font-size:12px;color:var(--mut);text-align:center;padding:10px">No active stores found.</div>`;
+  popularStoresPicker.innerHTML=ordered.map(s=>{const sid=s.uid||s.id,chk=sel.includes(sid),rk=sel.indexOf(sid);return`<div class="store-pick-row ${chk?"selected":""}" onclick="toggleStorePick('${esc(sid)}')"><div class="sp-left"><div class="sp-logo">${s.logo?`<img src="${esc(s.logo)}" alt=""/>`:""}</div><div><div class="sp-name">${chk?`#${rk+1} `:""}${esc(s.name)}</div><div class="sp-meta">${esc(s.category||"General")}</div></div></div><div class="sp-right" onclick="event.stopPropagation()">${chk?`<button type="button" class="sm-btn" onclick="movePopularStore('${esc(sid)}',-1)">&#9650;</button><button type="button" class="sm-btn" onclick="movePopularStore('${esc(sid)}',1)">&#9660;</button>`:""}<input type="checkbox" class="sp-chk" ${chk?"checked":""} onchange="toggleStorePick('${esc(sid)}')"/></div></div>`;}).join("");
 }
 window.onBgaUpdate=renderDashboard;
-
-async function savePopupForm(e){
-  e.preventDefault();addPopBtn.disabled=true;
-  try{
-    const idx=Number(editPopIdx.value),prev=(idx>=0&&homeConfig.popups[idx])?homeConfig.popups[idx]:{};
-    const obj={id:prev.id||("POP-"+Date.now()),active:prev.active!==false,tag:popTag.value.trim(),tagHi:popTagHi.value.trim(),title:popTitle.value.trim(),titleHi:popTitleHi.value.trim(),body:popBody.value.trim(),bodyHi:popBodyHi.value.trim(),image:popImg.value.trim(),btn1Text:popBtn1Text.value.trim(),btn1TextHi:popBtn1TextHi.value.trim(),btn1Url:popBtn1Url.value.trim(),btn2Text:popBtn2Text.value.trim(),btn2TextHi:popBtn2TextHi.value.trim(),btn2Url:popBtn2Url.value.trim()};
-    const list=[...(homeConfig.popups||[])];
-    if(idx>=0)list[idx]=obj;else list.unshift(obj);
-    homeConfig.popups=list;
-    await persistHomeConfig(idx>=0?"Popup Updated Live!":"New Popup Published!");
-    resetPopupForm();
-  }catch(err){alert(err.message);}finally{addPopBtn.disabled=false;}
-}
+async function savePopupForm(e){e.preventDefault();addPopBtn.disabled=true;try{const idx=Number(editPopIdx.value),prev=(idx>=0&&homeConfig.popups[idx])?homeConfig.popups[idx]:{};const obj={id:prev.id||("POP-"+Date.now()),active:prev.active!==false,tag:popTag.value.trim(),tagHi:popTagHi.value.trim(),title:popTitle.value.trim(),titleHi:popTitleHi.value.trim(),body:popBody.value.trim(),bodyHi:popBodyHi.value.trim(),image:popImg.value.trim(),btn1Text:popBtn1Text.value.trim(),btn1TextHi:popBtn1TextHi.value.trim(),btn1Url:popBtn1Url.value.trim(),btn2Text:popBtn2Text.value.trim(),btn2TextHi:popBtn2TextHi.value.trim(),btn2Url:popBtn2Url.value.trim()};const list=[...(homeConfig.popups||[])];if(idx>=0)list[idx]=obj;else list.unshift(obj);homeConfig.popups=list;await persistHomeConfig("Popup Saved!");resetPopupForm();}catch(err){alert(err.message);}finally{addPopBtn.disabled=false;}}
 async function togglePopupActive(i){homeConfig.popups[i].active=homeConfig.popups[i].active===false;await persistHomeConfig("Popup Updated");}
 async function movePopup(i,d){const l=[...(homeConfig.popups||[])],t=i+d;if(t<0||t>=l.length)return;[l[i],l[t]]=[l[t],l[i]];homeConfig.popups=l;await persistHomeConfig("Order Updated");}
 async function removePopup(i){if(!confirm("Delete this popup?"))return;homeConfig.popups=homeConfig.popups.filter((_,x)=>x!==i);resetPopupForm();await persistHomeConfig("Popup Deleted");}
-
-async function saveBannerForm(e){
-  e.preventDefault();const image=bnImgUrl.value.trim();if(!image)return;addBnBtn.disabled=true;
-  try{
-    const idx=Number(editBnIdx.value),prev=(idx>=0&&homeConfig.banners[idx])?homeConfig.banners[idx]:{};
-    const obj={id:prev.id||("BN-"+Date.now()),image,tag:bnTag.value.trim(),title:bnTitle.value.trim(),sub:bnSub.value.trim(),link:bnLink.value.trim()||"stores.html"};
-    const list=[...(homeConfig.banners||[])];
-    if(idx>=0)list[idx]=obj;else list.push(obj);
-    homeConfig.banners=list;
-    await persistHomeConfig(idx>=0?"Banner Updated Live!":"16:9 Banner Added!");
-    resetBannerForm();
-  }catch(err){alert(err.message);}finally{addBnBtn.disabled=false;}
-}
+async function saveBannerForm(e){e.preventDefault();const image=bnImgUrl.value.trim();if(!image)return;addBnBtn.disabled=true;try{const idx=Number(editBnIdx.value),prev=(idx>=0&&homeConfig.banners[idx])?homeConfig.banners[idx]:{};const obj={id:prev.id||("BN-"+Date.now()),image,tag:bnTag.value.trim(),title:bnTitle.value.trim(),sub:bnSub.value.trim(),link:bnLink.value.trim()||"stores.html"};const list=[...(homeConfig.banners||[])];if(idx>=0)list[idx]=obj;else list.push(obj);homeConfig.banners=list;await persistHomeConfig("Banner Saved!");resetBannerForm();}catch(err){alert(err.message);}finally{addBnBtn.disabled=false;}}
 async function removeBanner(i){if(!confirm("Delete banner?"))return;homeConfig.banners=homeConfig.banners.filter((_,x)=>x!==i);resetBannerForm();await persistHomeConfig("Banner Deleted");}
-
 function toggleStorePick(id){const l=[...(homeConfig.popularStoreIds||[])],i=l.indexOf(id);i>-1?l.splice(i,1):l.push(id);homeConfig.popularStoreIds=l;renderDashboard();}
 function movePopularStore(id,d){const l=[...(homeConfig.popularStoreIds||[])],i=l.indexOf(id),t=i+d;if(i===-1||t<0||t>=l.length)return;[l[i],l[t]]=[l[t],l[i]];homeConfig.popularStoreIds=l;renderDashboard();}
 async function savePopularStores(){savePopBtn.disabled=true;try{await persistHomeConfig("Popular Stores Saved!");}catch(e){alert(e.message);}finally{savePopBtn.disabled=false;}}
-
-updatePopupLiveBox();
-BGA.init({isLoginPage:false});
+updatePopupLiveBox();BGA.init({isLoginPage:false});
 </script>
 </body>
 </html>
