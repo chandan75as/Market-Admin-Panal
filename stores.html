@@ -48,7 +48,6 @@
 
     .content { padding: 14px 13px; }
 
-    /* Pending (Left) / Active (Right) Tabs */
     .tabs-bar {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
       background: var(--w); padding: 6px; border-radius: 14px;
@@ -81,12 +80,15 @@
       cursor: pointer; text-decoration: underline;
     }
     .st-cat { font-size: 11.5px; color: var(--mut); margin-top: 2px; }
-    .pill {
-      font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; flex-shrink: 0;
+    /* Store Thumbnail Image on the right side (replaces Active/Pending badge) */
+    .st-thumb {
+      width: 52px; height: 52px; border-radius: 13px;
+      background: var(--skyl); border: 1.5px solid var(--bd);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
     }
-    .pill.live { background: var(--grnl); color: var(--grnd); border: 1px solid #BBF7D0; }
-    .pill.pend { background: var(--goldl); color: var(--gold); border: 1px solid #FDE68A; }
-    .pill.paused { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
+    .st-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .st-meta { font-size: 12px; color: var(--mut); line-height: 1.5; margin-bottom: 10px; }
     .st-meta strong { color: var(--txt); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -100,10 +102,7 @@
     .btn-activate { background: var(--grn); color: var(--w); }
     .btn-prods { background: var(--sky1); color: var(--w); }
 
-    .prod-drawer {
-      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bd);
-      display: none;
-    }
+    .prod-drawer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bd); display: none; }
     .prod-drawer.open { display: block; }
     .prod-item {
       display: flex; align-items: center; justify-content: space-between; gap: 9px;
@@ -111,27 +110,14 @@
       border-radius: 10px; margin-bottom: 7px;
     }
     .prod-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .prod-thumb {
-      width: 40px; height: 40px; border-radius: 8px; object-fit: cover;
-      background: #E2E8F0; flex-shrink: 0;
-    }
+    .prod-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #E2E8F0; flex-shrink: 0; }
     .prod-title { font-size: 13px; font-weight: 700; color: var(--txt); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prod-sub { font-size: 11.5px; color: var(--mut); }
     .prod-acts { display: flex; gap: 5px; flex-shrink: 0; }
-    .ed-prod-btn {
-      background: var(--skyl); color: var(--sky1); border: 1px solid #BFDBFE;
-      border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .del-prod-btn {
-      background: var(--dngt); color: var(--dng); border: 1px solid #FECACA;
-      border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .empty-box {
-      background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
-      padding: 26px 16px; text-align: center; color: var(--mut); font-size: 13px;
-    }
+    .ed-prod-btn { background: var(--skyl); color: var(--sky1); border: 1px solid #BFDBFE; border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .del-prod-btn { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .empty-box { background: var(--w); border: 1px dashed var(--bd); border-radius: 14px; padding: 26px 16px; text-align: center; color: var(--mut); font-size: 13px; }
 
-    /* Popup Modals (Store Edit & Product Edit) */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15,23,42,0.72); backdrop-filter: blur(3px); z-index: 120;
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -141,26 +127,14 @@
       position: relative; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto;
       background: var(--w); border-radius: 20px; padding: 18px; border: 2px solid var(--sky2);
     }
-    .modal-hd {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
-      font-size: 16px; font-weight: 800; color: var(--txt);
-    }
-    .modal-x {
-      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--bd);
-      background: var(--bg); font-size: 16px; font-weight: 800; cursor: pointer;
-    }
+    .modal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 16px; font-weight: 800; color: var(--txt); }
+    .modal-x { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--bd); background: var(--bg); font-size: 16px; font-weight: 800; cursor: pointer; }
     .fg { margin-bottom: 10px; }
     .fl { display: block; font-size: 11.5px; font-weight: 700; color: var(--mut); margin-bottom: 4px; }
-    .finp {
-      width: 100%; padding: 9px 11px; border: 1.5px solid var(--bd);
-      border-radius: 10px; font-size: 13px; background: var(--bg); color: var(--txt); outline: none;
-    }
+    .finp { width: 100%; padding: 9px 11px; border: 1.5px solid var(--bd); border-radius: 10px; font-size: 13px; background: var(--bg); color: var(--txt); outline: none; }
     .finp:focus { border-color: var(--sky1); background: var(--w); }
     .fg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .save-btn {
-      width: 100%; background: var(--grn); color: var(--w); border: none;
-      border-radius: 11px; padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px;
-    }
+    .save-btn { width: 100%; background: var(--grn); color: var(--w); border: none; border-radius: 11px; padding: 12px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 6px; }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -168,11 +142,7 @@
       border-top: 1px solid var(--bd); display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 8px; gap: 6px; z-index: 45;
     }
-    .nav-tab {
-      text-decoration: none; color: var(--mut); border-radius: 11px;
-      padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
-      gap: 3px; font-size: 11px; font-weight: 700;
-    }
+    .nav-tab { text-decoration: none; color: var(--mut); border-radius: 11px; padding: 7px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; }
     .nav-tab.active { background: var(--skyl); color: var(--sky1); }
   </style>
 </head>
@@ -195,7 +165,6 @@
     </header>
 
     <main class="content">
-      <!-- Pending (Left) | Active (Right) -->
       <div class="tabs-bar">
         <button type="button" class="tab-btn" id="tabPending" onclick="setTab('pending')">Pending (0)</button>
         <button type="button" class="tab-btn active" id="tabActive" onclick="setTab('active')">Active (0)</button>
@@ -225,7 +194,7 @@
     </nav>
   </div>
 
-  <!-- STORE EDIT POPUP (Triggered by clicking Store Name) -->
+  <!-- STORE EDIT POPUP -->
   <div class="modal-overlay" id="storeEditModal" onclick="this.classList.remove('open')">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-hd">
@@ -299,6 +268,7 @@
   <script>
     let currentTab = "active";
     const openDrawers = {};
+    const FALLBACK_STORE_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
 
     function esc(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
@@ -325,7 +295,6 @@
       document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
       document.getElementById("navUsers").textContent = t("Users", "यूजर");
 
-      // A store is pending if isApproved === false OR status === 'pending'
       const isPendingStore = s => s.isApproved === false || s.status === "pending";
       const pendingAll = BGA.stores.filter(isPendingStore);
       const activeAll = BGA.stores.filter(s => !isPendingStore(s));
@@ -363,13 +332,15 @@
         return `
           <div class="store-card ${isPend ? "pending" : (isSusp ? "suspended" : "")}">
             <div class="st-top">
-              <div>
+              <div style="min-width:0;flex:1">
                 <button type="button" class="st-name-btn" onclick="openStoreEditModal('${esc(uid)}')">${esc(s.name || "Unnamed Store")}</button>
-                <div class="st-cat">${esc(s.category || "General")} | ${esc(s.area || "Baharagora")}</div>
+                <div class="st-cat">${esc(s.category || "General")} | ${esc(s.area || "Baharagora")}${isSusp ? " • Suspended" : ""}</div>
               </div>
-              <span class="pill ${isPend ? "pend" : (isSusp ? "paused" : "live")}">
-                ${isPend ? t("Pending", "पेंडिंग") : (isSusp ? t("Suspended", "सस्पेंडेड") : t("Active", "एक्टिव"))}
-              </span>
+              <div class="st-thumb" onclick="openStoreEditModal('${esc(uid)}')" title="Edit Store">
+                ${s.logo
+                  ? `<img src="${esc(s.logo)}" alt="${esc(s.name || "Store")}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex'" /><span style="display:none;align-items:center;justify-content:center">${FALLBACK_STORE_SVG}</span>`
+                  : FALLBACK_STORE_SVG}
+              </div>
             </div>
             <div class="st-meta">
               <strong>${t("Owner:", "मालिक:")}</strong> ${esc(s.ownerName || "N/A")} (${esc(s.ownerEmail || "")})<br/>
