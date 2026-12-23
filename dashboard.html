@@ -108,7 +108,10 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
       <div class="form-grid two"><div><label class="inp-lbl">Delivery Charge (Rs.)</label><input type="number" id="setDelFee" class="inp" min="0" value="20"/></div><div><label class="inp-lbl">Platform Fee (Rs.)</label><input type="number" id="setPlatFee" class="inp" min="0" value="0"/></div></div>
       <div class="form-grid two"><div><label class="inp-lbl">Late-Night Fee (Rs.)</label><input type="number" id="setNightFee" class="inp" min="0" value="15"/></div><div><label class="inp-lbl">Min Grocery Order (Rs.)</label><input type="number" id="setMinGroc" class="inp" min="0" value="99"/></div></div>
       <div class="form-grid two"><div><label class="inp-lbl">Hotel Advance (%)</label><input type="number" id="setAdvPct" class="inp" min="1" max="100" value="25"/></div><div><label class="inp-lbl">UPI ID (Optional)</label><input type="text" id="setUpiId" class="inp" placeholder="name@upi"/></div></div>
-      <div style="margin-bottom:12px"><label class="inp-lbl">Home YouTube Video Popup Link (Blank = Off)</label><input type="url" id="setYtUrl" class="inp" placeholder="https://youtube.com/shorts/..."/></div>
+      <div class="form-grid two" style="margin-bottom:12px">
+        <div><label class="inp-lbl">Home YouTube Video Link (Blank = Off)</label><input type="url" id="setYtUrl" class="inp" placeholder="https://youtube.com/shorts/..."/></div>
+        <div><label class="inp-lbl">Video Format / Ratio</label><select id="setYtRatio" class="inp"><option value="16/9">Long Video (16:9)</option><option value="9/16">YouTube Shorts (9:16)</option></select></div>
+      </div>
       <button type="submit" class="btn-primary">Save All Settings Live</button>
     </form>
   </div>
@@ -119,7 +122,7 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 <script src="admin.js"></script>
 <script>
 const DEFAULT_RECRUIT_POPUP={id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET",tagHi:"बहरागोड़ा मार्केट अपडेट",title:"Register Your Store or Join Delivery Team",titleHi:"अपनी दुकान रजिस्टर करें या डिलीवरी टीम से जुड़ें",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",bodyHi:"अपनी दुकान को ऑनलाइन जोड़ने या डिलीवरी बॉय बनने के लिए नीचे दिए बटन पर क्लिक करें।",btn1Text:"Register Store",btn1TextHi:"अपनी दुकान रजिस्टर करें",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job",btn2TextHi:"डिलीवरी पार्टनर बनें",btn2Url:"https://baharagora-delivery-patner.onrender.com"};
-let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP],ytVideoUrl:""},pvLang="hi";
+let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP],ytVideoUrl:"",ytVideoRatio:"16/9"},pvLang="hi";
 try{const c=localStorage.getItem("bga_home_cfg");if(c)homeConfig=JSON.parse(c);}catch(e){}
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 function showToast(m){saveToast.textContent=m;saveToast.style.display="block";clearTimeout(window._tT);window._tT=setTimeout(()=>saveToast.style.display="none",2400);}
@@ -128,13 +131,13 @@ async function openAdminSettings(){
   adminSettingsModal.classList.add("open");
   const [pDoc,hDoc]=await Promise.all([db.collection("settings").doc("platformConfig").get(),db.collection("settings").doc("homeConfig").get()]);
   if(pDoc.exists){const d=pDoc.data();setDelFee.value=d.deliveryFee??20;setPlatFee.value=d.platformFee??0;setNightFee.value=d.lateNightFee??15;setMinGroc.value=d.minGroceryOrder??99;setAdvPct.value=d.restaurantAdvancePct??25;setUpiId.value=d.upiId||"";}
-  if(hDoc.exists)setYtUrl.value=hDoc.data().ytVideoUrl||"";
+  if(hDoc.exists){setYtUrl.value=hDoc.data().ytVideoUrl||"";setYtRatio.value=hDoc.data().ytVideoRatio||"16/9";}
 }
 async function savePlatformSettings(e){
   e.preventDefault();
   await Promise.all([
     db.collection("settings").doc("platformConfig").set({deliveryFee:Number(setDelFee.value||0),platformFee:Number(setPlatFee.value||0),lateNightFee:Number(setNightFee.value||0),minGroceryOrder:Number(setMinGroc.value||0),restaurantAdvancePct:Number(setAdvPct.value||25),upiId:setUpiId.value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}),
-    db.collection("settings").doc("homeConfig").set({ytVideoUrl:setYtUrl.value.trim()},{merge:true})
+    db.collection("settings").doc("homeConfig").set({ytVideoUrl:setYtUrl.value.trim(),ytVideoRatio:setYtRatio.value||"16/9"},{merge:true})
   ]);
   adminSettingsModal.classList.remove("open");showToast("All Platform Settings Saved Live!");
 }
@@ -169,10 +172,10 @@ function editBannerItem(i){const b=homeConfig.banners[i];if(!b)return;editBnIdx.
 function resetBannerForm(){editBnIdx.value="-1";bnImgUrl.value="";bnTag.value="";bnTitle.value="";bnSub.value="";bnLink.value="stores.html";bnSubmitTxt.textContent="+ Add 16:9 Banner";cancelBnEditBtn.style.display="none";}
 
 db.collection("settings").doc("homeConfig").onSnapshot(doc=>{
-  if(doc.exists){const d=doc.data();homeConfig={banners:d.banners||[],popularStoreIds:d.popularStoreIds||[],popups:d.popups||[DEFAULT_RECRUIT_POPUP],ytVideoUrl:d.ytVideoUrl||""};}
+  if(doc.exists){const d=doc.data();homeConfig={banners:d.banners||[],popularStoreIds:d.popularStoreIds||[],popups:d.popups||[DEFAULT_RECRUIT_POPUP],ytVideoUrl:d.ytVideoUrl||"",ytVideoRatio:d.ytVideoRatio||"16/9"};}
   try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(e){}renderDashboard();
 });
-async function persistHomeConfig(msg){await db.collection("settings").doc("homeConfig").set({banners:homeConfig.banners||[],popularStoreIds:homeConfig.popularStoreIds||[],popups:homeConfig.popups||[],ytVideoUrl:homeConfig.ytVideoUrl||"",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});if(msg)showToast(msg);}
+async function persistHomeConfig(msg){await db.collection("settings").doc("homeConfig").set({banners:homeConfig.banners||[],popularStoreIds:homeConfig.popularStoreIds||[],popups:homeConfig.popups||[],ytVideoUrl:homeConfig.ytVideoUrl||"",ytVideoRatio:homeConfig.ytVideoRatio||"16/9",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});if(msg)showToast(msg);}
 
 function renderDashboard(){
   const t=BGA.t.bind(BGA);
