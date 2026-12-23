@@ -2,80 +2,93 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Baharagora Market Super Admin - Customers & Riders</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1E7CE0" />
+  <title>BG Market Admin - Users, Riders & Partners</title>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --obs: #0B111E;
-      --obs2: #131C2E;
-      --emd: #064E3B;
-      --em: #047857;
-      --eml: #10B981;
-      --emt: #ECFDF5;
-      --gold: #D97706;
-      --goldl: #FEF3C7;
-      --dng: #DC2626;
-      --dngt: #FEF2F2;
-      --bg: #F8FAFC;
-      --w: #FFFFFF;
-      --txt: #0F172A;
-      --mut: #64748B;
-      --bd: #E2E8F0;
-      --sh: 0 2px 10px rgba(11, 17, 30, 0.06);
+      --sky1: #1E7CE0; --sky2: #4AA6F8; --skyl: #EBF5FF; --skym: #93C5FD;
+      --grn: #3DB868; --grnd: #2E9E55; --grnl: #EAF9EF;
+      --gold: #D97706; --goldl: #FEF3C7;
+      --dng: #DC2626; --dngt: #FEF2F2;
+      --bg: #F4F7FB; --w: #FFFFFF; --txt: #1E293B; --mut: #64748B; --bd: #E2E8F0;
+      --sh: 0 4px 14px rgba(30, 124, 224, 0.07);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--txt); padding-bottom: 80px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--txt); padding-bottom: 84px; }
     .app-shell { max-width: 680px; width: 100%; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+
     .top-header {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(180deg, var(--obs), var(--obs2));
-      color: var(--w); padding: 12px 16px;
+      background: linear-gradient(135deg, var(--sky1), var(--sky2));
+      color: var(--w); padding: 13px 16px 18px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      box-shadow: 0 8px 24px rgba(30, 124, 224, 0.22);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand-left { display: flex; align-items: center; gap: 11px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; }
     .logo-box {
-      width: 50px; height: 50px; border-radius: 13px;
-      border: 1.5px solid rgba(16, 185, 129, 0.5);
-      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--obs2);
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      overflow: hidden; cursor: pointer; flex-shrink: 0; background: var(--w);
     }
-    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11.5px; color: #94A3B8; margin-top: 2px; }
-    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .brand-title { font-size: 15.5px; font-weight: 800; }
+    .brand-sub { font-size: 11px; color: rgba(255, 255, 255, 0.9); margin-top: 1px; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
     .hdr-btn {
-      background: rgba(255,255,255,0.1); color: var(--w);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 9px;
-      padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.18); color: var(--w);
+      border: 1.5px solid rgba(255,255,255,0.45); border-radius: 9px;
+      padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
-    .hdr-btn.danger { background: rgba(220,38,38,0.18); border-color: rgba(220,38,38,0.4); color: #FCA5A5; }
-    .content { padding: 14px 16px; }
+    .hdr-btn.danger { background: var(--w); border: none; color: var(--dng); }
 
+    .content { padding: 14px 13px; }
+
+    /* 3 Tabs: Customers | Riders | Partners */
     .tabs-bar {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--w); padding: 6px; border-radius: 13px;
-      border: 1px solid var(--bd); margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--w); padding: 6px; border-radius: 14px;
+      border: 1px solid var(--bd); margin-bottom: 12px; box-shadow: var(--sh);
     }
     .tab-btn {
       border: none; background: transparent; color: var(--mut);
-      padding: 10px 8px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: 0.15s; text-align: center;
     }
-    .tab-btn.active { background: var(--obs); color: var(--w); }
+    .tab-btn.active { background: var(--sky1); color: var(--w); }
+
+    /* Search Bar */
+    .search-wrap {
+      display: flex; align-items: center; background: var(--w);
+      border: 1.5px solid var(--bd); border-radius: 13px;
+      padding: 0 12px; height: 44px; margin-bottom: 13px; box-shadow: var(--sh);
+    }
+    .search-wrap:focus-within { border-color: var(--sky1); }
+    .search-inp {
+      width: 100%; border: none; outline: none; font-size: 13.5px;
+      color: var(--txt); margin-left: 8px; background: transparent;
+    }
+    .clr-btn {
+      background: #E2E8F0; border: none; color: #475569;
+      width: 22px; height: 22px; border-radius: 50%;
+      font-size: 11px; font-weight: 800; cursor: pointer; display: none;
+    }
+    .clr-btn.show { display: flex; align-items: center; justify-content: center; }
 
     .person-card {
-      background: var(--w); border: 1px solid var(--bd); border-radius: 15px;
+      background: var(--w); border: 1px solid var(--bd); border-radius: 16px;
       padding: 14px; box-shadow: var(--sh); margin-bottom: 11px;
     }
-    .person-card.otp-pending-card { border: 1.5px solid #F59E0B; background: #FFFDF7; }
+    .person-card.otp-pending-card { border: 1.5px solid var(--gold); background: #FFFDF7; }
+    .person-card.part-pend { border: 1.5px solid #FCD34D; background: #FFFDF5; }
     .p-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
     .p-name { font-size: 14.5px; font-weight: 800; color: var(--txt); }
-    .badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-    .badge.ok { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
+    .badge { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge.ok { background: var(--grnl); color: var(--grnd); border: 1px solid #BBF7D0; }
     .badge.otp { background: var(--goldl); color: var(--gold); border: 1px solid #FDE68A; }
     .badge.blk { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
     .p-meta { font-size: 12.5px; color: var(--mut); line-height: 1.5; margin-bottom: 10px; }
@@ -86,18 +99,24 @@
       padding: 10px 12px; margin-bottom: 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .otp-code-big { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: var(--obs); }
+    .otp-code-big { font-size: 20px; font-weight: 800; letter-spacing: 3px; color: var(--txt); }
     .otp-target-ph { font-size: 11.5px; font-weight: 700; color: #92400E; }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .earn-pill {
+      display: inline-block; background: var(--skyl); color: var(--sky1);
+      border: 1px solid #BFDBFE; border-radius: 8px; padding: 3px 8px;
+      font-size: 11.5px; font-weight: 800; margin-top: 4px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .btn {
-      border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700;
+      border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn-call { background: var(--emt); color: var(--emd); border: 1px solid #A7F3D0; }
-    .btn-wa { background: var(--em); color: var(--w); }
-    .btn-copy { background: var(--obs); color: var(--w); }
-    .btn-approve { background: var(--em); color: var(--w); }
+    .btn-call { background: var(--skyl); color: var(--sky1); border: 1px solid #BFDBFE; }
+    .btn-wa { background: var(--grn); color: var(--w); }
+    .btn-copy { background: var(--sky1); color: var(--w); }
+    .btn-approve { background: var(--grn); color: var(--w); }
     .btn-block { background: var(--dngt); color: var(--dng); border: 1px solid #FECACA; }
     .empty-box {
       background: var(--w); border: 1px dashed var(--bd); border-radius: 14px;
@@ -111,24 +130,19 @@
       padding: 6px 8px; gap: 6px; z-index: 45;
     }
     .nav-tab {
-      text-decoration: none; color: var(--mut); border-radius: 10px;
+      text-decoration: none; color: var(--mut); border-radius: 11px;
       padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
       gap: 3px; font-size: 11px; font-weight: 700;
     }
-    .nav-tab.active { background: var(--emt); color: var(--emd); }
+    .nav-tab.active { background: var(--skyl); color: var(--sky1); }
 
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(11,17,30,0.86); z-index: 100;
+      position: fixed; inset: 0; background: rgba(15,23,42,0.8); z-index: 120;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .modal-overlay.open { display: flex; }
-    .modal-inner { position: relative; max-width: 340px; width: 100%; background: var(--w); border-radius: 18px; padding: 12px; }
+    .modal-inner { position: relative; max-width: 320px; width: 100%; background: var(--w); border-radius: 18px; padding: 12px; }
     .modal-inner img { width: 100%; border-radius: 12px; display: block; }
-    .modal-close {
-      position: absolute; top: -12px; right: -12px; width: 34px; height: 34px;
-      border-radius: 50%; background: var(--obs); color: var(--w); border: 2px solid var(--w);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -136,27 +150,33 @@
     <header class="top-header">
       <div class="brand-left">
         <div class="logo-box" onclick="BGA.openLogoModal()" title="View Logo">
-          <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Logo" />
+          <img src="https://iili.io/oIW0Ilj.png" alt="Logo" />
         </div>
         <div>
-          <div class="brand-title">BG Market Super Admin</div>
-          <div class="brand-sub" id="hdrSub">Customers, OTP Verification & Riders</div>
+          <div class="brand-title">BG Market Admin</div>
+          <div class="brand-sub" id="hdrSub">Users, Riders &amp; Partners</div>
         </div>
       </div>
       <div class="header-actions">
         <button class="hdr-btn" onclick="BGA.toggleLang()">HI / EN</button>
-        <button class="hdr-btn danger" onclick="BGA.logout()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span id="logoutTxt">Logout</span>
-        </button>
+        <button class="hdr-btn danger" onclick="BGA.logout()"><span id="logoutTxt">Logout</span></button>
       </div>
     </header>
 
     <main class="content">
       <div class="tabs-bar">
         <button class="tab-btn active" id="tabCust" onclick="switchTab('customers')">Customers (0)</button>
-        <button class="tab-btn" id="tabRiders" onclick="switchTab('riders')">Delivery Riders (0)</button>
+        <button class="tab-btn" id="tabRiders" onclick="switchTab('riders')">Riders (0)</button>
+        <button class="tab-btn" id="tabPartners" onclick="switchTab('partners')">Partners (0)</button>
       </div>
+
+      <!-- Search by Name or Phone -->
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInp" class="search-inp" placeholder="Search by name or phone number..." oninput="onSearchInput()" autocomplete="off" />
+        <button type="button" class="clr-btn" id="clrBtn" onclick="clearSearch()">×</button>
+      </div>
+
       <div id="peopleContainer"></div>
     </main>
 
@@ -175,24 +195,22 @@
       </a>
       <a href="users.html" class="nav-tab active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span id="navUsers">Users & Riders</span>
+        <span id="navUsers">Users</span>
       </a>
     </nav>
   </div>
 
-  <!-- LOGO MODAL -->
   <div class="modal-overlay" id="logoModal" onclick="BGA.closeLogoModal()">
     <div class="modal-inner" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="BGA.closeLogoModal()" aria-label="Close">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <img src="https://iili.io/oIW0Ilj.png" alt="Baharagora Market Brand Logo" />
+      <img src="https://iili.io/oIW0Ilj.png" alt="Logo" />
     </div>
   </div>
 
   <script src="admin.js"></script>
   <script>
     let activeTab = "customers";
+    let searchQ = "";
+    let partnersList = [];
 
     function esc(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
@@ -213,124 +231,176 @@
       renderPeople();
     }
 
+    function onSearchInput() {
+      searchQ = (document.getElementById("searchInp").value || "").trim().toLowerCase();
+      document.getElementById("clrBtn").classList.toggle("show", searchQ.length > 0);
+      renderPeople();
+    }
+
+    function clearSearch() {
+      searchQ = "";
+      document.getElementById("searchInp").value = "";
+      document.getElementById("clrBtn").classList.remove("show");
+      renderPeople();
+    }
+
+    function matchQuery(obj, extraFields) {
+      if (!searchQ) return true;
+      const hay = [
+        obj.name, obj.ownerName, obj.phone, obj.pendingPhone, obj.email, obj.area, ...(extraFields || [])
+      ].map(x => String(x || "").toLowerCase()).join(" ");
+      return hay.includes(searchQ);
+    }
+
+    // Live listener for Partners collection
+    db.collection("partners").onSnapshot(snap => {
+      partnersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPeople();
+    }, () => {});
+
     function renderPeople() {
       const t = BGA.t.bind(BGA);
-      document.getElementById("hdrSub").textContent = t("Customers, OTP Verification & Riders", "ग्राहक, OTP सत्यापन और राइडर");
+      document.getElementById("hdrSub").textContent = t("Users, Riders & Partners", "ग्राहक, राइडर और पार्टनर्स");
       document.getElementById("logoutTxt").textContent = t("Logout", "लॉगआउट");
       document.getElementById("navDash").textContent = t("Dashboard", "डैशबोर्ड");
       document.getElementById("navStores").textContent = t("Stores", "दुकानें");
       document.getElementById("navOrders").textContent = t("Orders", "ऑर्डर");
-      document.getElementById("navUsers").textContent = t("Users & Riders", "यूजर और राइडर");
+      document.getElementById("navUsers").textContent = t("Users", "यूजर");
 
       const pendingOtpCount = BGA.users.filter(u => u.pendingOtp && u.pendingPhone).length;
+      const pendingPartnerCount = partnersList.filter(p => p.isApproved !== true).length;
+
       const tabCust = document.getElementById("tabCust");
       const tabRiders = document.getElementById("tabRiders");
+      const tabPartners = document.getElementById("tabPartners");
 
-      tabCust.textContent = `${t("Customers", "ग्राहक")} (${BGA.users.length})${pendingOtpCount ? ` • ${pendingOtpCount} OTP` : ""}`;
-      tabRiders.textContent = `${t("Delivery Riders", "डिलीवरी राइडर")} (${BGA.riders.length})`;
+      tabCust.textContent = `${t("Customers", "ग्राहक")} (${BGA.users.length})${pendingOtpCount ? ` • ${pendingOtpCount}` : ""}`;
+      tabRiders.textContent = `${t("Riders", "राइडर")} (${BGA.riders.length})`;
+      tabPartners.textContent = `${t("Partners", "पार्टनर्स")} (${partnersList.length})${pendingPartnerCount ? ` • ${pendingPartnerCount}` : ""}`;
 
       tabCust.className = "tab-btn" + (activeTab === "customers" ? " active" : "");
       tabRiders.className = "tab-btn" + (activeTab === "riders" ? " active" : "");
+      tabPartners.className = "tab-btn" + (activeTab === "partners" ? " active" : "");
 
       const container = document.getElementById("peopleContainer");
 
+      // CUSTOMERS TAB
       if (activeTab === "customers") {
-        if (!BGA.users.length) {
-          container.innerHTML = `<div class="empty-box">${t("No registered customers found.", "कोई रजिस्टर्ड ग्राहक नहीं मिला।")}</div>`;
+        const list = BGA.users.filter(u => matchQuery(u)).sort((a, b) => (b.pendingOtp ? 1 : 0) - (a.pendingOtp ? 1 : 0));
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-box">${t("No customers found.", "कोई ग्राहक नहीं मिला।")}</div>`;
           return;
         }
-
-        // Put customers waiting for OTP at the very top
-        const sortedUsers = [...BGA.users].sort((a, b) => {
-          const aPend = a.pendingOtp ? 1 : 0;
-          const bPend = b.pendingOtp ? 1 : 0;
-          return bPend - aPend;
-        });
-
-        container.innerHTML = sortedUsers.map(u => {
+        container.innerHTML = list.map(u => {
           const hasOtp = Boolean(u.pendingOtp && u.pendingPhone);
           const isVerified = Boolean(u.phoneVerified && u.phone);
           const waMsg = `Baharagora Market Verification OTP: ${u.pendingOtp}. Enter this 4-digit code in your Profile page to verify your mobile number.`;
           const waHref = hasOtp ? `https://wa.me/91${esc(u.pendingPhone)}?text=${encodeURIComponent(waMsg)}` : "";
-
           return `
             <div class="person-card ${hasOtp ? "otp-pending-card" : ""}">
               <div class="p-top">
                 <span class="p-name">${esc(u.name || "Customer")}</span>
-                ${hasOtp
-                  ? `<span class="badge otp">${t("OTP Requested", "OTP पेंडिंग")}</span>`
-                  : isVerified
-                    ? `<span class="badge ok">${t("Verified Customer", "वेरिफाइड ग्राहक")}</span>`
-                    : `<span class="badge blk">${t("Unverified", "अवेरिफाइड")}</span>`
-                }
+                ${hasOtp ? `<span class="badge otp">OTP Pending</span>` : isVerified ? `<span class="badge ok">Verified</span>` : `<span class="badge blk">Unverified</span>`}
               </div>
-
               ${hasOtp ? `
                 <div class="otp-admin-banner">
-                  <div>
-                    <div class="otp-target-ph">${t("Send OTP to:", "इस नंबर पर OTP भेजें:")} +91 ${esc(u.pendingPhone)}</div>
-                    <div class="otp-code-big">${esc(u.pendingOtp)}</div>
+                  <div><div class="otp-target-ph">Send OTP to: +91 ${esc(u.pendingPhone)}</div><div class="otp-code-big">${esc(u.pendingOtp)}</div></div>
+                  <div style="display:flex;gap:6px">
+                    <button type="button" class="btn btn-copy" onclick="copyOtp('${esc(u.pendingOtp)}', this)">Copy</button>
+                    <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>
                   </div>
-                  <div style="display:flex;gap:6px;">
-                    <button type="button" class="btn btn-copy" onclick="copyOtp('${esc(u.pendingOtp)}', this)">${t("Copy OTP", "कॉपी करें")}</button>
-                    <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">${t("Send on WhatsApp", "WhatsApp भेजें")}</a>
-                  </div>
-                </div>
-              ` : ""}
-
+                </div>` : ""}
               <div class="p-meta">
-                <strong>${t("Email:", "ईमेल:")}</strong> ${esc(u.email || "N/A")}<br/>
-                <strong>${t("Verified Phone:", "वेरिफाइड फ़ोन:")}</strong> ${isVerified ? `+91 ${esc(u.phone)}` : t("Not verified yet", "अभी वेरिफाई नहीं")}<br/>
-                <strong>${t("Address:", "पता:")}</strong> ${esc(u.address || "Baharagora")}
+                <strong>Email:</strong> ${esc(u.email || "N/A")}<br/>
+                <strong>Phone:</strong> ${isVerified ? `+91 ${esc(u.phone)}` : "Not verified"}<br/>
+                <strong>Address:</strong> ${esc(u.address || "Baharagora")}
               </div>
-              ${(u.phone || u.pendingPhone) ? `<div class="btn-row"><a class="btn btn-call" href="tel:${esc(u.phone || u.pendingPhone)}">${t("Call Customer", "ग्राहक को कॉल")}</a></div>` : ""}
-            </div>
-          `;
+              ${(u.phone || u.pendingPhone) ? `<div class="btn-row"><a class="btn btn-call" href="tel:${esc(u.phone || u.pendingPhone)}">Call Customer</a></div>` : ""}
+            </div>`;
         }).join("");
         return;
       }
 
-      if (!BGA.riders.length) {
-        container.innerHTML = `<div class="empty-box">${t("No delivery riders registered yet.", "अभी तक कोई डिलीवरी राइडर रजिस्टर नहीं हुआ है।")}</div>`;
+      // RIDERS TAB
+      if (activeTab === "riders") {
+        const list = BGA.riders.filter(r => matchQuery(r, [r.vehicle]));
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-box">${t("No delivery riders found.", "कोई डिलीवरी राइडर नहीं मिला।")}</div>`;
+          return;
+        }
+        container.innerHTML = list.map(r => {
+          const uid = r.uid || r.id;
+          const approved = r.isApproved !== false;
+          return `
+            <div class="person-card">
+              <div class="p-top">
+                <span class="p-name">${esc(r.name || "Rider")} (${esc(r.vehicle || "Bike")})</span>
+                <span class="badge ${approved ? "ok" : "blk"}">${approved ? "Approved" : "Blocked"}</span>
+              </div>
+              <div class="p-meta">
+                <strong>Email:</strong> ${esc(r.email || "N/A")}<br/>
+                <strong>Phone:</strong> ${esc(r.phone || "N/A")} | <strong>Zone:</strong> ${esc(r.area || "Baharagora")}<br/>
+                <strong>Duty:</strong> ${r.isOnline ? "Online" : "Offline"} | <strong>Deliveries:</strong> ${Number(r.totalDeliveries || 0)} | <strong>Earnings:</strong> Rs. ${Number(r.totalEarnings || 0)}
+              </div>
+              <div class="btn-row">
+                ${r.phone ? `<a class="btn btn-call" href="tel:${esc(r.phone)}">Call Rider</a>` : ""}
+                ${approved
+                  ? `<button class="btn btn-block" onclick="setRiderApproval('${esc(uid)}', false)">Block Rider</button>`
+                  : `<button class="btn btn-approve" onclick="setRiderApproval('${esc(uid)}', true)">Approve Rider</button>`}
+              </div>
+            </div>`;
+        }).join("");
         return;
       }
 
-      container.innerHTML = BGA.riders.map(r => {
-        const uid = r.uid || r.id;
-        const approved = r.isApproved !== false;
+      // PARTNERS TAB
+      const pList = partnersList.filter(p => matchQuery(p)).sort((a, b) => (a.isApproved ? 1 : -1) - (b.isApproved ? 1 : -1));
+      if (!pList.length) {
+        container.innerHTML = `<div class="empty-box">${t("No partners registered yet.", "अभी कोई पार्टनर रजिस्टर नहीं हुआ है।")}</div>`;
+        return;
+      }
+      container.innerHTML = pList.map(p => {
+        const uid = p.uid || p.id;
+        const approved = p.isApproved === true;
+        const paidCount = Number(p.paidProductsAdded || 0);
+        const totalDue = (paidCount * 0.25).toFixed(2);
         return `
-          <div class="person-card">
+          <div class="person-card ${approved ? "" : "part-pend"}">
             <div class="p-top">
-              <span class="p-name">${esc(r.name || "Rider")} (${esc(r.vehicle || "Bike")})</span>
-              <span class="badge ${approved ? "ok" : "blk"}">${approved ? t("Approved", "अप्रूव्ड") : t("Blocked", "ब्लॉक")}</span>
+              <span class="p-name">${esc(p.name || "Partner")}</span>
+              <span class="badge ${approved ? "ok" : "otp"}">${approved ? "Approved" : "Pending"}</span>
             </div>
             <div class="p-meta">
-              <strong>${t("Email:", "ईमेल:")}</strong> ${esc(r.email || "N/A")}<br/>
-              <strong>${t("Phone:", "फ़ोन:")}</strong> ${esc(r.phone || "N/A")} | <strong>${t("Zone:", "क्षेत्र:")}</strong> ${esc(r.area || "Baharagora")}<br/>
-              <strong>${t("Duty:", "ड्यूटी:")}</strong> ${r.isOnline ? t("Online", "ऑनलाइन") : t("Offline", "ऑफलाइन")} | <strong>${t("Deliveries:", "डिलीवरी:")}</strong> ${Number(r.totalDeliveries || 0)} | <strong>${t("Earnings:", "कमाई:")}</strong> Rs. ${Number(r.totalEarnings || 0)}
+              <strong>Email:</strong> ${esc(p.email || "N/A")}<br/>
+              <strong>Phone:</strong> ${esc(p.phone || "N/A")} | <strong>Area:</strong> ${esc(p.area || "Baharagora")}<br/>
+              <strong>Stores Added:</strong> ${Number(p.storesAdded || 0)} | <strong>Paid Prods:</strong> ${paidCount}
+              <div><span class="earn-pill">Commission Due (Rs. 0.25/prod): Rs. ${totalDue}</span></div>
             </div>
             <div class="btn-row">
-              ${r.phone ? `<a class="btn btn-call" href="tel:${esc(r.phone)}">${t("Call Rider", "राइडर को कॉल")}</a>` : ""}
+              ${p.phone ? `<a class="btn btn-call" href="tel:${esc(p.phone)}">Call Partner</a>` : ""}
               ${approved
-                ? `<button class="btn btn-block" onclick="setRiderApproval('${esc(uid)}', false)">${t("Block Rider", "राइडर ब्लॉक करें")}</button>`
-                : `<button class="btn btn-approve" onclick="setRiderApproval('${esc(uid)}', true)">${t("Approve Rider", "राइडर अप्रूव करें")}</button>`
-              }
+                ? `<button class="btn btn-block" onclick="setPartnerApproval('${esc(uid)}', false)">Suspend</button>`
+                : `<button class="btn btn-approve" onclick="setPartnerApproval('${esc(uid)}', true)">Approve Partner</button>`}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
     }
 
     window.onBgaUpdate = renderPeople;
 
     async function setRiderApproval(riderUid, isApproved) {
+      try { await db.collection("riders").doc(riderUid).update({ isApproved: Boolean(isApproved) }); }
+      catch (e) { alert(e.message || "Failed to update rider status."); }
+    }
+
+    async function setPartnerApproval(partnerUid, isApproved) {
       try {
-        await db.collection("riders").doc(riderUid).update({
-          isApproved: Boolean(isApproved)
+        await db.collection("partners").doc(partnerUid).update({
+          isApproved: Boolean(isApproved),
+          status: isApproved ? "active" : "pending",
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-      } catch (e) {
-        alert(e.message || "Failed to update rider status.");
-      }
+      } catch (e) { alert(e.message || "Failed to update partner status."); }
     }
 
     BGA.init({ isLoginPage: false });
