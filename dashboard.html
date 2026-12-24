@@ -23,7 +23,11 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 .pop-live-box{border:2px solid var(--sky2);border-radius:18px;overflow:hidden;background:var(--w);margin-bottom:12px}.pl-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--sky1),var(--sky2));display:flex;align-items:center;justify-content:center;color:var(--w);font-weight:800;font-size:15px;position:relative;overflow:hidden}.pl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.pl-bod{padding:12px 14px}.pl-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.pl-tag{font-size:10px;font-weight:800;color:var(--sky1);background:var(--skyl);padding:3px 8px;border-radius:6px}.pl-spk{border:1px solid #BFDBFE;background:var(--skyl);color:var(--sky1);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;cursor:pointer}.pl-spk.on{background:var(--grn);border-color:var(--grn);color:var(--w)}.pl-tt{font-size:15.5px;font-weight:800;margin-bottom:4px}.pl-ds{font-size:12.5px;color:var(--mut);line-height:1.45;margin-bottom:10px}.pl-btns{display:flex;flex-direction:column;gap:6px}.pl-btn{padding:9px;border-radius:10px;font-size:12px;font-weight:800;text-align:center;color:var(--w);background:var(--grn)}.pl-btn.sec{background:var(--sky1)}
 .list-col{display:flex;flex-direction:column;gap:9px;margin-top:12px}.item-card{border:1px solid var(--bd);border-radius:13px;overflow:hidden;background:var(--bg)}.item-card.off{opacity:.62}.thumb-16-9{width:100%;aspect-ratio:16/9;background:var(--sky1);position:relative;overflow:hidden}.thumb-16-9 img{width:100%;height:100%;object-fit:cover;display:block}.thumb-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.08),rgba(15,23,42,.82));color:var(--w);padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end}.card-foot{padding:8px 11px;background:var(--w);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.act-grp{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.sm-btn{border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;border:1px solid var(--bd);background:var(--bg);color:var(--txt)}.sm-btn.edit{background:var(--skyl);color:var(--sky1);border-color:#BFDBFE}.sm-btn.del{background:var(--dngt);color:var(--dng);border-color:#FECACA}.sm-btn.on{background:var(--grnl);color:var(--grnd);border-color:#BBF7D0}
 .store-pick-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.store-pick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);cursor:pointer}.store-pick-row.selected{border-color:var(--sky1);background:var(--skyl)}.sp-left{display:flex;align-items:center;gap:9px;min-width:0}.sp-logo{width:38px;height:38px;border-radius:10px;background:var(--w);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd)}.sp-logo img{width:100%;height:100%;object-fit:cover;display:block}.sp-name{font-size:13px;font-weight:800}.sp-meta{font-size:11px;color:var(--mut)}.sp-right{display:flex;align-items:center;gap:5px;flex-shrink:0}.sp-chk{width:18px;height:18px;accent-color:var(--sky1)}
-.ad-ov{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:200;opacity:0;pointer-events:none;transition:.2s}.ad-ov.open{opacity:1;pointer-events:auto}.ad-drw{position:fixed;top:0;left:0;bottom:0;width:270px;background:#FFF;z-index:210;transform:translateX(-100%);transition:.25s;display:flex;flex-direction:column;box-shadow:8px 0 28px rgba(0,0,0,.18)}.ad-drw.open{transform:translateX(0)}.ad-item{display:flex;align-items:center;gap:10px;padding:13px 16px;border:none;border-bottom:1px solid #E2E8F0;background:#FFF;width:100%;text-align:left;font-size:13.5px;font-weight:800;color:#1E293B;cursor:pointer}
+.ad-ov{position:fixed;inset:0;background:rgba(15,23,42,.58);z-index:200;opacity:0;pointer-events:none;transition:.2s}.ad-ov.open{opacity:1;pointer-events:auto}.ad-drw{position:fixed;top:0;left:0;bottom:0;width:276px;background:#FFF;z-index:210;transform:translateX(-100%);transition:.25s;display:flex;flex-direction:column;box-shadow:8px 0 28px rgba(0,0,0,.18)}.ad-drw.open{transform:translateX(0)}
+.ad-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border:none;border-bottom:1px solid #E2E8F0;background:#FFF;width:100%;text-align:left;font-size:13.5px;font-weight:800;color:#1E293B;cursor:pointer}
+.ad-item-l{display:flex;align-items:center;gap:9px}
+.ad-bdg{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#F1F5F9;color:#64748B}
+.ad-bdg.on{background:var(--grnl);color:var(--grnd)}
 .ed-ov{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(3px);z-index:220;display:none;align-items:center;justify-content:center;padding:16px}.ed-ov.open{display:flex}.ed-box{width:100%;max-width:410px;max-height:90vh;overflow-y:auto;background:var(--w);border-radius:18px;padding:16px;border:2px solid var(--sky2)}
 .save-toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0F172A;color:var(--w);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;z-index:250;display:none}
 .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:680px;width:100%;background:var(--w);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;gap:6px;z-index:45}.nav-tab{text-decoration:none;color:var(--mut);border-radius:11px;padding:7px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700}.nav-tab.active{background:var(--skyl);color:var(--sky1)}
@@ -95,24 +99,77 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
   </nav>
 </div>
 
-<div class="ad-ov" id="adminDrawerOv" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open')"></div>
+<!-- ADMIN SIDE MENU DRAWER -->
+<div class="ad-ov" id="adminDrawerOv" onclick="closeAdminDrawer()"></div>
 <aside class="ad-drw" id="adminDrawer">
-  <div style="background:linear-gradient(135deg,#1E7CE0,#4AA6F8);color:#FFF;padding:18px 16px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center"><span>Admin Menu</span><button type="button" style="background:rgba(255,255,255,.22);border:none;color:#FFF;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open')">×</button></div>
-  <button type="button" class="ad-item" onclick="adminDrawerOv.classList.remove('open');adminDrawer.classList.remove('open');openAdminSettings()"><span>Platform Settings &amp; Charges</span></button>
+  <div style="background:linear-gradient(135deg,#1E7CE0,#4AA6F8);color:#FFF;padding:18px 16px;font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center">
+    <span>Admin Menu</span>
+    <button type="button" style="background:rgba(255,255,255,.22);border:none;color:#FFF;width:28px;height:28px;border-radius:50%;font-weight:800;cursor:pointer" onclick="closeAdminDrawer()">×</button>
+  </div>
+  <button type="button" class="ad-item" onclick="closeAdminDrawer();openAdminSettings()">
+    <span class="ad-item-l">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Platform Settings &amp; Charges</span>
+    </span>
+  </button>
+  <button type="button" class="ad-item" onclick="closeAdminDrawer();openVideoSettings('user')">
+    <span class="ad-item-l">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E7CE0" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="#1E7CE0"/></svg>
+      <span>User Video Link</span>
+    </span>
+    <span class="ad-bdg" id="menuUserVidBdg">OFF</span>
+  </button>
+  <button type="button" class="ad-item" onclick="closeAdminDrawer();openVideoSettings('vendor')">
+    <span class="ad-item-l">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="#047857"/></svg>
+      <span>Vendor Video Link</span>
+    </span>
+    <span class="ad-bdg" id="menuVendorVidBdg">OFF</span>
+  </button>
 </aside>
 
+<!-- PLATFORM SETTINGS & CHARGES MODAL (YouTube Video Removed) -->
 <div class="ed-ov" id="adminSettingsModal" onclick="this.classList.remove('open')">
   <div class="ed-box" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="font-size:16px;font-weight:800">Platform Settings &amp; Charges</h3><button type="button" class="sm-btn" onclick="adminSettingsModal.classList.remove('open')">×</button></div>
     <form onsubmit="savePlatformSettings(event)">
       <div class="form-grid two"><div><label class="inp-lbl">Delivery Charge (Rs.)</label><input type="number" id="setDelFee" class="inp" min="0" value="20"/></div><div><label class="inp-lbl">Platform Fee (Rs.)</label><input type="number" id="setPlatFee" class="inp" min="0" value="0"/></div></div>
       <div class="form-grid two"><div><label class="inp-lbl">Late-Night Fee (Rs.)</label><input type="number" id="setNightFee" class="inp" min="0" value="15"/></div><div><label class="inp-lbl">Min Grocery Order (Rs.)</label><input type="number" id="setMinGroc" class="inp" min="0" value="99"/></div></div>
-      <div class="form-grid two"><div><label class="inp-lbl">Hotel Advance (%)</label><input type="number" id="setAdvPct" class="inp" min="1" max="100" value="25"/></div><div><label class="inp-lbl">UPI ID (Optional)</label><input type="text" id="setUpiId" class="inp" placeholder="name@upi"/></div></div>
-      <div class="form-grid two" style="margin-bottom:12px">
-        <div><label class="inp-lbl">Home YouTube Video Link (Blank = Off)</label><input type="url" id="setYtUrl" class="inp" placeholder="https://youtube.com/shorts/..."/></div>
-        <div><label class="inp-lbl">Video Format / Ratio</label><select id="setYtRatio" class="inp"><option value="16/9">Long Video (16:9)</option><option value="9/16">YouTube Shorts (9:16)</option></select></div>
-      </div>
+      <div class="form-grid two" style="margin-bottom:12px"><div><label class="inp-lbl">Hotel Advance (%)</label><input type="number" id="setAdvPct" class="inp" min="1" max="100" value="25"/></div><div><label class="inp-lbl">UPI ID (Optional)</label><input type="text" id="setUpiId" class="inp" placeholder="name@upi"/></div></div>
       <button type="submit" class="btn-primary">Save All Settings Live</button>
+    </form>
+  </div>
+</div>
+
+<!-- SEPARATE VIDEO SETTINGS MODAL (User & Vendor) -->
+<div class="ed-ov" id="videoSettingsModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="ed-box" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <h3 style="font-size:16px;font-weight:800" id="vsTitle">User Video Link</h3>
+      <button type="button" class="sm-btn" onclick="videoSettingsModal.classList.remove('open')">×</button>
+    </div>
+    <p style="font-size:11.5px;color:var(--mut);margin-bottom:12px" id="vsSub">Customer site (index.html) popup video</p>
+    <form onsubmit="saveVideoSettings(event)">
+      <input type="hidden" id="vsTarget" value="user"/>
+      <div class="form-grid">
+        <div>
+          <label class="inp-lbl">YouTube Video / Shorts Link (Blank = Off)</label>
+          <input type="url" id="vsUrl" class="inp" placeholder="https://youtube.com/shorts/..."/>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:14px">
+        <div>
+          <label class="inp-lbl">Video Format / Ratio</label>
+          <select id="vsRatio" class="inp">
+            <option value="16/9">Long Video (16:9)</option>
+            <option value="9/16">YouTube Shorts (9:16)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="submit" class="btn-primary" id="vsSaveBtn" style="flex:1">Save Video Link</button>
+        <button type="button" class="sm-btn del" style="padding:0 14px;border-radius:11px;font-size:12px" onclick="turnOffVideoSettings()">Turn Off</button>
+      </div>
     </form>
   </div>
 </div>
@@ -122,25 +179,87 @@ body{background:var(--bg);color:var(--txt);padding-bottom:84px}
 <script src="admin.js"></script>
 <script>
 const DEFAULT_RECRUIT_POPUP={id:"DEFAULT_RECRUIT_2026",active:true,image:"",tag:"BAHARAGORA MARKET",tagHi:"बहरागोड़ा मार्केट अपडेट",title:"Register Your Store or Join Delivery Team",titleHi:"अपनी दुकान रजिस्टर करें या डिलीवरी टीम से जुड़ें",body:"To register your store visit baharagora-online-stores.onrender.com or for delivery job visit baharagora-delivery-patner.onrender.com",bodyHi:"अपनी दुकान को ऑनलाइन जोड़ने या डिलीवरी बॉय बनने के लिए नीचे दिए बटन पर क्लिक करें।",btn1Text:"Register Store",btn1TextHi:"अपनी दुकान रजिस्टर करें",btn1Url:"https://baharagora-online-stores.onrender.com",btn2Text:"Delivery Job",btn2TextHi:"डिलीवरी पार्टनर बनें",btn2Url:"https://baharagora-delivery-patner.onrender.com"};
-let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP],ytVideoUrl:"",ytVideoRatio:"16/9"},pvLang="hi";
-try{const c=localStorage.getItem("bga_home_cfg");if(c)homeConfig=JSON.parse(c);}catch(e){}
+let homeConfig={banners:[],popularStoreIds:[],popups:[DEFAULT_RECRUIT_POPUP],ytVideoUrl:"",ytVideoRatio:"16/9",vendorYtVideoUrl:"",vendorYtVideoRatio:"16/9"},pvLang="hi";
+try{const c=localStorage.getItem("bga_home_cfg");if(c)homeConfig={...homeConfig,...JSON.parse(c)};}catch(e){}
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 function showToast(m){saveToast.textContent=m;saveToast.style.display="block";clearTimeout(window._tT);window._tT=setTimeout(()=>saveToast.style.display="none",2400);}
+function closeAdminDrawer(){adminDrawerOv.classList.remove("open");adminDrawer.classList.remove("open");}
+
+function updateMenuVideoBadges(){
+  const uOn=Boolean((homeConfig.ytVideoUrl||"").trim());
+  const vOn=Boolean((homeConfig.vendorYtVideoUrl||"").trim());
+  menuUserVidBdg.textContent=uOn?"ON":"OFF";
+  menuUserVidBdg.className="ad-bdg"+(uOn?" on":"");
+  menuVendorVidBdg.textContent=vOn?"ON":"OFF";
+  menuVendorVidBdg.className="ad-bdg"+(vOn?" on":"");
+}
 
 async function openAdminSettings(){
   adminSettingsModal.classList.add("open");
-  const [pDoc,hDoc]=await Promise.all([db.collection("settings").doc("platformConfig").get(),db.collection("settings").doc("homeConfig").get()]);
+  const pDoc=await db.collection("settings").doc("platformConfig").get();
   if(pDoc.exists){const d=pDoc.data();setDelFee.value=d.deliveryFee??20;setPlatFee.value=d.platformFee??0;setNightFee.value=d.lateNightFee??15;setMinGroc.value=d.minGroceryOrder??99;setAdvPct.value=d.restaurantAdvancePct??25;setUpiId.value=d.upiId||"";}
-  if(hDoc.exists){setYtUrl.value=hDoc.data().ytVideoUrl||"";setYtRatio.value=hDoc.data().ytVideoRatio||"16/9";}
 }
 async function savePlatformSettings(e){
   e.preventDefault();
-  await Promise.all([
-    db.collection("settings").doc("platformConfig").set({deliveryFee:Number(setDelFee.value||0),platformFee:Number(setPlatFee.value||0),lateNightFee:Number(setNightFee.value||0),minGroceryOrder:Number(setMinGroc.value||0),restaurantAdvancePct:Number(setAdvPct.value||25),upiId:setUpiId.value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}),
-    db.collection("settings").doc("homeConfig").set({ytVideoUrl:setYtUrl.value.trim(),ytVideoRatio:setYtRatio.value||"16/9"},{merge:true})
-  ]);
-  adminSettingsModal.classList.remove("open");showToast("All Platform Settings Saved Live!");
+  await db.collection("settings").doc("platformConfig").set({
+    deliveryFee:Number(setDelFee.value||0),
+    platformFee:Number(setPlatFee.value||0),
+    lateNightFee:Number(setNightFee.value||0),
+    minGroceryOrder:Number(setMinGroc.value||0),
+    restaurantAdvancePct:Number(setAdvPct.value||25),
+    upiId:setUpiId.value.trim(),
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  adminSettingsModal.classList.remove("open");
+  showToast("Platform Charges Saved Live!");
 }
+
+async function openVideoSettings(target){
+  const isVendor=target==="vendor";
+  vsTarget.value=isVendor?"vendor":"user";
+  vsTitle.textContent=isVendor?"Vendor Video Link":"User Video Link";
+  vsSub.textContent=isVendor?"Dukandar site (index.html) login popup video":"Customer site (index.html) home popup video";
+  try{
+    const hDoc=await db.collection("settings").doc("homeConfig").get();
+    if(hDoc.exists){
+      const d=hDoc.data();
+      homeConfig.ytVideoUrl=d.ytVideoUrl||"";
+      homeConfig.ytVideoRatio=d.ytVideoRatio||"16/9";
+      homeConfig.vendorYtVideoUrl=d.vendorYtVideoUrl||"";
+      homeConfig.vendorYtVideoRatio=d.vendorYtVideoRatio||"16/9";
+    }
+  }catch(e){}
+  vsUrl.value=isVendor?(homeConfig.vendorYtVideoUrl||""):(homeConfig.ytVideoUrl||"");
+  vsRatio.value=isVendor?(homeConfig.vendorYtVideoRatio||"16/9"):(homeConfig.ytVideoRatio||"16/9");
+  videoSettingsModal.classList.add("open");
+}
+
+async function saveVideoSettings(e){
+  if(e)e.preventDefault();
+  const isVendor=vsTarget.value==="vendor";
+  const url=vsUrl.value.trim();
+  const ratio=vsRatio.value||"16/9";
+  vsSaveBtn.disabled=true;
+  try{
+    const patch=isVendor
+      ?{vendorYtVideoUrl:url,vendorYtVideoRatio:ratio,updatedAt:firebase.firestore.FieldValue.serverTimestamp()}
+      :{ytVideoUrl:url,ytVideoRatio:ratio,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    await db.collection("settings").doc("homeConfig").set(patch,{merge:true});
+    if(isVendor){homeConfig.vendorYtVideoUrl=url;homeConfig.vendorYtVideoRatio=ratio;}
+    else{homeConfig.ytVideoUrl=url;homeConfig.ytVideoRatio=ratio;}
+    try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(err){}
+    updateMenuVideoBadges();
+    videoSettingsModal.classList.remove("open");
+    showToast((isVendor?"Vendor":"User")+" Video "+(url?"Saved Live!":"Turned Off!"));
+  }catch(err){alert(err.message||"Failed to save video settings");}
+  finally{vsSaveBtn.disabled=false;}
+}
+
+async function turnOffVideoSettings(){
+  vsUrl.value="";
+  await saveVideoSettings();
+}
+
 function setPvLang(l){pvLang=l;pvTabHi.classList.toggle("active",l==="hi");pvTabEn.classList.toggle("active",l==="en");updatePopupLiveBox();}
 function updatePopupLiveBox(){
   const hi=pvLang==="hi",img=popImg.value.trim();
@@ -172,10 +291,36 @@ function editBannerItem(i){const b=homeConfig.banners[i];if(!b)return;editBnIdx.
 function resetBannerForm(){editBnIdx.value="-1";bnImgUrl.value="";bnTag.value="";bnTitle.value="";bnSub.value="";bnLink.value="stores.html";bnSubmitTxt.textContent="+ Add 16:9 Banner";cancelBnEditBtn.style.display="none";}
 
 db.collection("settings").doc("homeConfig").onSnapshot(doc=>{
-  if(doc.exists){const d=doc.data();homeConfig={banners:d.banners||[],popularStoreIds:d.popularStoreIds||[],popups:d.popups||[DEFAULT_RECRUIT_POPUP],ytVideoUrl:d.ytVideoUrl||"",ytVideoRatio:d.ytVideoRatio||"16/9"};}
-  try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(e){}renderDashboard();
+  if(doc.exists){
+    const d=doc.data();
+    homeConfig={
+      banners:d.banners||[],
+      popularStoreIds:d.popularStoreIds||[],
+      popups:d.popups||[DEFAULT_RECRUIT_POPUP],
+      ytVideoUrl:d.ytVideoUrl||"",
+      ytVideoRatio:d.ytVideoRatio||"16/9",
+      vendorYtVideoUrl:d.vendorYtVideoUrl||"",
+      vendorYtVideoRatio:d.vendorYtVideoRatio||"16/9"
+    };
+  }
+  try{localStorage.setItem("bga_home_cfg",JSON.stringify(homeConfig));}catch(e){}
+  updateMenuVideoBadges();
+  renderDashboard();
 });
-async function persistHomeConfig(msg){await db.collection("settings").doc("homeConfig").set({banners:homeConfig.banners||[],popularStoreIds:homeConfig.popularStoreIds||[],popups:homeConfig.popups||[],ytVideoUrl:homeConfig.ytVideoUrl||"",ytVideoRatio:homeConfig.ytVideoRatio||"16/9",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});if(msg)showToast(msg);}
+
+async function persistHomeConfig(msg){
+  await db.collection("settings").doc("homeConfig").set({
+    banners:homeConfig.banners||[],
+    popularStoreIds:homeConfig.popularStoreIds||[],
+    popups:homeConfig.popups||[],
+    ytVideoUrl:homeConfig.ytVideoUrl||"",
+    ytVideoRatio:homeConfig.ytVideoRatio||"16/9",
+    vendorYtVideoUrl:homeConfig.vendorYtVideoUrl||"",
+    vendorYtVideoRatio:homeConfig.vendorYtVideoRatio||"16/9",
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  if(msg)showToast(msg);
+}
 
 function renderDashboard(){
   const t=BGA.t.bind(BGA);
@@ -205,7 +350,7 @@ async function removeBanner(i){if(!confirm("Delete banner?"))return;homeConfig.b
 function toggleStorePick(id){const l=[...(homeConfig.popularStoreIds||[])],i=l.indexOf(id);i>-1?l.splice(i,1):l.push(id);homeConfig.popularStoreIds=l;renderDashboard();}
 function movePopularStore(id,d){const l=[...(homeConfig.popularStoreIds||[])],i=l.indexOf(id),t=i+d;if(i===-1||t<0||t>=l.length)return;[l[i],l[t]]=[l[t],l[i]];homeConfig.popularStoreIds=l;renderDashboard();}
 async function savePopularStores(){savePopBtn.disabled=true;try{await persistHomeConfig("Popular Stores Saved!");}catch(e){alert(e.message);}finally{savePopBtn.disabled=false;}}
-updatePopupLiveBox();BGA.init({isLoginPage:false});
+updateMenuVideoBadges();updatePopupLiveBox();BGA.init({isLoginPage:false});
 </script>
 </body>
 </html>
