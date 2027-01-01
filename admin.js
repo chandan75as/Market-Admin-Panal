@@ -30,6 +30,64 @@ const BGA = {
   users: [],
   riders: [],
   unsubs: [],
+  _otpInitDone: false,
+  _knownPendingOtpIds: new Set(),
+  _usersAudio: null,
+
+  playUsersSound() {
+    try {
+      if (!this._usersAudio) {
+        this._usersAudio = new Audio("users.mp3");
+        this._usersAudio.preload = "auto";
+      }
+      this._usersAudio.currentTime = 0;
+      const p = this._usersAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } catch (e) {}
+  },
+
+  updateUsersNavBadge() {
+    try {
+      const pendingCount = this.users.filter(u => u.pendingOtp && u.pendingPhone).length;
+      const usersNav = document.querySelector('.bottom-nav a[href="users.html"]');
+      if (!usersNav) return;
+
+      usersNav.style.position = "relative";
+      let badge = document.getElementById("bgaUsersOtpBadge");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.id = "bgaUsersOtpBadge";
+        badge.style.cssText = [
+          "position:absolute",
+          "top:2px",
+          "right:18%",
+          "min-width:18px",
+          "height:18px",
+          "padding:0 5px",
+          "border-radius:999px",
+          "background:#F97316",
+          "color:#FFFFFF",
+          "font-size:10.5px",
+          "font-weight:800",
+          "display:none",
+          "align-items:center",
+          "justify-content:center",
+          "line-height:1",
+          "box-shadow:0 2px 6px rgba(249,115,22,0.45)",
+          "border:1.5px solid #FFFFFF",
+          "z-index:5"
+        ].join(";");
+        usersNav.appendChild(badge);
+      }
+
+      if (pendingCount > 0) {
+        badge.textContent = String(pendingCount);
+        badge.style.display = "inline-flex";
+      } else {
+        badge.style.display = "none";
+      }
+    } catch (e) {}
+  },
 
   loadCache() {
     try {
@@ -62,6 +120,8 @@ const BGA = {
     this.orders = [];
     this.users = [];
     this.riders = [];
+    this._otpInitDone = false;
+    this._knownPendingOtpIds.clear();
   },
 
   t(en, hi) {
@@ -72,6 +132,7 @@ const BGA = {
     this.lang = this.lang === "en" ? "hi" : "en";
     localStorage.setItem("bga_lang", this.lang);
     if (typeof window.onBgaUpdate === "function") window.onBgaUpdate();
+    this.updateUsersNavBadge();
   },
 
   async signInGoogle() {
@@ -128,9 +189,35 @@ const BGA = {
     this.unsubs.push(
       db.collection("users").onSnapshot((snap) => {
         const arr = [];
-        snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+        const currentPendingIds = new Set();
+
+        snap.forEach(d => {
+          const data = { id: d.id, ...d.data() };
+          arr.push(data);
+          if (data.pendingOtp && data.pendingPhone) {
+            currentPendingIds.add(d.id + "_" + String(data.pendingOtp));
+          }
+        });
+
+        // Play users.mp3 only when a NEW pending OTP request arrives after initial load
+        if (this._otpInitDone) {
+          let hasNewOtp = false;
+          currentPendingIds.forEach(key => {
+            if (!this._knownPendingOtpIds.has(key)) {
+              hasNewOtp = true;
+            }
+          });
+          if (hasNewOtp) {
+            this.playUsersSound();
+          }
+        } else {
+          this._otpInitDone = true;
+        }
+
+        this._knownPendingOtpIds = currentPendingIds;
         this.users = arr;
         this.saveCache();
+        this.updateUsersNavBadge();
         if (typeof window.onBgaUpdate === "function") window.onBgaUpdate();
       })
     );
@@ -148,6 +235,7 @@ const BGA = {
 
   init(options = {}) {
     this.loadCache();
+    this.updateUsersNavBadge();
     if (typeof window.onBgaUpdate === "function") window.onBgaUpdate();
 
     auth.onAuthStateChanged(async (user) => {
