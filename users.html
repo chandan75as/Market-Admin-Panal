@@ -12,7 +12,7 @@
     :root {
       --sky1: #1E7CE0; --sky2: #4AA6F8; --skyl: #EBF5FF; --skym: #93C5FD;
       --grn: #3DB868; --grnd: #2E9E55; --grnl: #EAF9EF;
-      --gold: #D97706; --goldl: #FEF3C7;
+      --gold: #D97706; --goldl: #FEF3C7; --org: #F97316;
       --dng: #DC2626; --dngt: #FEF2F2;
       --bg: #F4F7FB; --w: #FFFFFF; --txt: #1E293B; --mut: #64748B; --bd: #E2E8F0;
       --sh: 0 4px 14px rgba(30, 124, 224, 0.07);
@@ -55,11 +55,19 @@
       border: 1px solid var(--bd); margin-bottom: 12px; box-shadow: var(--sh);
     }
     .tab-btn {
+      position: relative;
       border: none; background: transparent; color: var(--mut);
       padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800;
       cursor: pointer; transition: 0.15s; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .tab-btn.active { background: var(--sky1); color: var(--w); }
+    .tab-otp-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px;
+      border-radius: 999px; background: var(--org); color: var(--w);
+      font-size: 10.5px; font-weight: 800; line-height: 1;
+    }
 
     /* Search Bar */
     .search-wrap {
@@ -130,6 +138,7 @@
       padding: 6px 8px; gap: 6px; z-index: 45;
     }
     .nav-tab {
+      position: relative;
       text-decoration: none; color: var(--mut); border-radius: 11px;
       padding: 7px 6px; display: flex; flex-direction: column; align-items: center;
       gap: 3px; font-size: 11px; font-weight: 700;
@@ -208,6 +217,7 @@
 
   <script src="admin.js"></script>
   <script>
+    const PROFILE_PAGE_URL = "https://baharagora-market.onrender.com/profile.html";
     let activeTab = "customers";
     let searchQ = "";
     let partnersList = [];
@@ -274,13 +284,15 @@
       const tabRiders = document.getElementById("tabRiders");
       const tabPartners = document.getElementById("tabPartners");
 
-      tabCust.textContent = `${t("Customers", "ग्राहक")} (${BGA.users.length})${pendingOtpCount ? ` • ${pendingOtpCount}` : ""}`;
+      tabCust.innerHTML = `${t("Customers", "ग्राहक")} (${BGA.users.length})${pendingOtpCount ? ` <span class="tab-otp-badge">${pendingOtpCount}</span>` : ""}`;
       tabRiders.textContent = `${t("Riders", "राइडर")} (${BGA.riders.length})`;
-      tabPartners.textContent = `${t("Partners", "पार्टनर्स")} (${partnersList.length})${pendingPartnerCount ? ` • ${pendingPartnerCount}` : ""}`;
+      tabPartners.innerHTML = `${t("Partners", "पार्टनर्स")} (${partnersList.length})${pendingPartnerCount ? ` <span class="tab-otp-badge">${pendingPartnerCount}</span>` : ""}`;
 
       tabCust.className = "tab-btn" + (activeTab === "customers" ? " active" : "");
       tabRiders.className = "tab-btn" + (activeTab === "riders" ? " active" : "");
       tabPartners.className = "tab-btn" + (activeTab === "partners" ? " active" : "");
+
+      BGA.updateUsersNavBadge();
 
       const container = document.getElementById("peopleContainer");
 
@@ -294,7 +306,7 @@
         container.innerHTML = list.map(u => {
           const hasOtp = Boolean(u.pendingOtp && u.pendingPhone);
           const isVerified = Boolean(u.phoneVerified && u.phone);
-          const waMsg = `Baharagora Market Verification OTP: ${u.pendingOtp}. Enter this 4-digit code in your Profile page to verify your mobile number.`;
+          const waMsg = `This is message from Baharagora Market. Your verification code is ${u.pendingOtp}. Enter this 4-digit code in your Profile page to verify your mobile number.\n\n👇 Click here to verify:\n🔗 ${PROFILE_PAGE_URL}`;
           const waHref = hasOtp ? `https://wa.me/91${esc(u.pendingPhone)}?text=${encodeURIComponent(waMsg)}` : "";
           return `
             <div class="person-card ${hasOtp ? "otp-pending-card" : ""}">
